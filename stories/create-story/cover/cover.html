@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cover</title>
+
+    <link rel="stylesheet" href="cover.css">
+</head>
+
+<body>
+
+<div class="cover-page" id="coverPage">
+
+    <!-- =====================================================
+         PAGE LOADER
+         ===================================================== -->
+
+    <div
+        class="page-loader"
+        id="pageLoader"
+        aria-hidden="true"
+    >
+        <div class="loader-spinner"></div>
+
+        <span
+            id="loaderText"
+            data-i18n="loading"
+        >
+            جاري التحميل...
+        </span>
+    </div>
+
+
+    <!-- =====================================================
+         MAIN COVER SCREEN
+         ===================================================== -->
+
+    <main
+        class="cover-screen screen active"
+        id="mainScreen"
+    >
+
+        <header class="page-header">
+
+            <div class="header-content">
+
+                <span
+                    class="eyebrow"
+                    data-i18n="coverEyebrow"
+                >
+                    COVER
+                </span>
+
+                <h1 data-i18n="coverTitle">
+                    غلاف قصتك
+                </h1>
+
+                <p data-i18n="coverSubtitle">
+                    اختر الطريقة التي تريد إنشاء غلاف قصتك بها
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             COVER METHODS
+             ================================================= -->
+
+        <section
+            class="cover-methods"
+            aria-label="Cover creation methods"
+        >
+
+            <!-- Upload -->
+
+            <button
+                type="button"
+                class="cover-method upload-method"
+                data-action="open-upload"
+            >
+
+                <span
+                    class="method-icon"
+                    aria-hidden="true"
+                >
+                    ↥
+                </span>
+
+                <span class="method-content">
+
+                    <strong data-i18n="uploadTitle">
+                        ارفع غلافك
+                    </strong>
+
+                    <span data-i18n="uploadDescription">
+                        استخدم غلافًا جاهزًا من جهازك
+                    </span>
+
+                </span>
+
+                <span
+                    class="method-arrow"
+                    aria-hidden="true"
+                >
+                    ←
+                </span>
+
+            </button>
+
+
+            <!-- AI -->
+
+            <button
+                type="button"
+                class="cover-method ai-method"
+                data-action="open-ai"
+            >
+
+                <span
+                    class="method-icon"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+
+                <span class="method-content">
+
+                    <strong data-i18n="aiTitle">
+                        أنشئ بالذكاء الاصطناعي
+                    </strong>
+
+                    <span data-i18n="aiDescription">
+                        صف الغلاف الذي تتخيله ودع الذكاء الاصطناعي ينشئه
+                    </span>
+
+                </span>
+
+                <span
+                    class="method-arrow"
+                    aria-hidden="true"
+                >
+                    ←
+                </span>
+
+            </button>
+
+
+            <!-- Designer -->
+
+            <button
+                type="button"
+                class="cover-method designer-method"
+                data-action="open-designer"
+            >
+
+                <span
+                    class="method-icon"
+                    aria-hidden="true"
+                >
+                    ◇
+                </span>
+
+                <span class="method-content">
+
+                    <strong data-i18n="designerTitle">
+                        صمّم غلافك بنفسك
+                    </strong>
+
+                    <span data-i18n="designerDescription">
+                        أنشئ الغلاف يدويًا باستخدام محرر الغلاف
+                    </span>
+
+                </span>
+
+                <span
+                    class="method-arrow"
+                    aria-hidden="true"
+                >
+                    ←
+                </span>
+
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             CURRENT COVER PREVIEW
+             ================================================= -->
+
+        <section
+            class="saved-cover"
+            id="savedCoverSection"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <span
+                        class="section-kicker"
+                        data-i18n="currentCover"
+                    >
+                        الغلاف الحالي
+                    </span>
+
+                    <h2 data-i18n="savedCoverTitle">
+                        الغلاف المعتمد
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="text-button"
+                    data-action="remove-cover"
+                    data-i18n="remove"
+                >
+                    إزالة
+                </button>
+
+            </div>
+
+            <div class="saved-cover-preview">
+
+                <img
+                    id="savedCoverImage"
+                    src=""
+                    alt=""
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             NAVIGATION
+             ================================================= -->
+
+        <footer class="page-navigation">
+
+            <button
+                type="button"
+                class="secondary-button"
+                data-action="previous"
+            >
+                <span aria-hidden="true">→</span>
+                <span data-i18n="previous">
+                    السابق
+                </span>
+            </button>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="continueButton"
+                data-action="continue"
+                disabled
+            >
+                <span data-i18n="continue">
+                    متابعة
+                </span>
+                <span aria-hidden="true">←</span>
+            </button>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         UPLOAD SCREEN
+         ===================================================== -->
+
+    <section
+        class="screen inner-screen"
+        id="uploadScreen"
+        hidden
+    >
+
+        <header class="inner-header">
+
+            <button
+                type="button"
+                class="back-button"
+                data-action="back-main"
+                aria-label="Back"
+            >
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <div>
+
+                <span
+                    class="eyebrow"
+                    data-i18n="uploadEyebrow"
+                >
+                    UPLOAD
+                </span>
+
+                <h1 data-i18n="uploadScreenTitle">
+                    ارفع غلافك
+                </h1>
+
+                <p data-i18n="uploadScreenSubtitle">
+                    اختر صورة الغلاف من جهازك
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <div class="upload-workspace">
+
+            <label
+                class="upload-zone"
+                id="uploadZone"
+                for="coverFileInput"
+            >
+
+                <input
+                    type="file"
+                    id="coverFileInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <span
+                    class="upload-zone-icon"
+                    aria-hidden="true"
+                >
+                    ↑
+                </span>
+
+                <strong data-i18n="dropCover">
+                    ارفع صورة الغلاف
+                </strong>
+
+                <span data-i18n="dropCoverDescription">
+                    PNG أو JPG أو WEBP
+                </span>
+
+                <span
+                    class="upload-browse"
+                    data-i18n="browseFiles"
+                >
+                    اختيار ملف
+                </span>
+
+            </label>
+
+
+            <div
+                class="upload-preview"
+                id="uploadPreview"
+                hidden
+            >
+
+                <div class="preview-cover">
+
+                    <img
+                        id="uploadPreviewImage"
+                        src=""
+                        alt=""
+                    >
+
+                </div>
+
+                <div class="preview-information">
+
+                    <span
+                        class="preview-label"
+                        data-i18n="preview"
+                    >
+                        معاينة
+                    </span>
+
+                    <p
+                        id="uploadFileName"
+                    >
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="remove-button"
+                    data-action="clear-upload"
+                    data-i18n="changeCover"
+                >
+                    تغيير الغلاف
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <footer class="page-navigation">
+
+            <button
+                type="button"
+                class="secondary-button"
+                data-action="back-main"
+            >
+                <span aria-hidden="true">→</span>
+                <span data-i18n="back">
+                    رجوع
+                </span>
+            </button>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="useUploadedButton"
+                data-action="use-uploaded"
+                disabled
+            >
+                <span data-i18n="useCover">
+                    استخدام هذا الغلاف
+                </span>
+                <span aria-hidden="true">←</span>
+            </button>
+
+        </footer>
+
+    </section>
+
+
+    <!-- =====================================================
+         AI SCREEN
+         ===================================================== -->
+
+    <section
+        class="screen inner-screen"
+        id="aiScreen"
+        hidden
+    >
+
+        <header class="inner-header">
+
+            <button
+                type="button"
+                class="back-button"
+                data-action="back-main"
+                aria-label="Back"
+            >
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <div>
+
+                <span
+                    class="eyebrow"
+                    data-i18n="aiEyebrow"
+                >
+                    AI COVER
+                </span>
+
+                <h1 data-i18n="aiScreenTitle">
+                    أنشئ غلافك بالذكاء الاصطناعي
+                </h1>
+
+                <p data-i18n="aiScreenSubtitle">
+                    اكتب وصفًا واضحًا للغلاف الذي تريده
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <div class="ai-workspace">
+
+            <div class="prompt-panel">
+
+                <label
+                    for="aiPrompt"
+                    data-i18n="promptLabel"
+                >
+                    وصف الغلاف
+                </label>
+
+                <textarea
+                    id="aiPrompt"
+                    rows="8"
+                    maxlength="3000"
+                    data-i18n-placeholder="promptPlaceholder"
+                    placeholder="صف شكل الغلاف، الشخصيات، المكان، الإضاءة، الألوان والأسلوب..."
+                ></textarea>
+
+                <div class="prompt-footer">
+
+                    <span
+                        id="promptCounter"
+                    >
+                        0 / 3000
+                    </span>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="generateButton"
+                        data-action="generate-ai"
+                    >
+                        <span aria-hidden="true">✦</span>
+                        <span data-i18n="generate">
+                            إنشاء الغلاف
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="ai-results"
+                id="aiResults"
+            >
+
+                <div
+                    class="empty-result"
+                    id="aiEmptyState"
+                >
+
+                    <span
+                        class="empty-icon"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
+
+                    <strong data-i18n="aiEmptyTitle">
+                        غلافك سيظهر هنا
+                    </strong>
+
+                    <p data-i18n="aiEmptyDescription">
+                        اكتب وصفك ثم اضغط إنشاء الغلاف
+                    </p>
+
+                </div>
+
+                <div
+                    class="generated-result"
+                    id="generatedResult"
+                    hidden
+                >
+
+                    <div class="generated-cover">
+
+                        <img
+                            id="generatedCoverImage"
+                            src=""
+                            alt=""
+                        >
+
+                    </div>
+
+                    <div class="generated-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-action="generate-ai"
+                            data-i18n="regenerate"
+                        >
+                            إعادة الإنشاء
+                        </button>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            data-action="use-ai-cover"
+                            data-i18n="useCover"
+                        >
+                            استخدام هذا الغلاف
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+ <!-- =====================================================
+     DESIGNER SCREEN
+     ===================================================== -->
+
+<section
+    class="screen inner-screen designer-screen"
+    id="designerScreen"
+    hidden
+>
+
+    <!-- =================================================
+         DESIGNER HEADER
+         ================================================= -->
+
+    <header class="inner-header">
+
+        <button
+            type="button"
+            class="back-button"
+            data-action="back-main"
+            aria-label="Back"
+        >
+            <span aria-hidden="true">→</span>
+        </button>
+
+        <div>
+
+            <span
+                class="eyebrow"
+                data-i18n="designerEyebrow"
+            >
+                COVER DESIGNER
+            </span>
+
+            <h1 data-i18n="designerScreenTitle">
+                صمّم غلافك بنفسك
+            </h1>
+
+            <p data-i18n="designerScreenSubtitle">
+                تحكم في كل تفاصيل غلافك
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         DESIGNER WORKSPACE
+         ================================================= -->
+
+    <div class="designer-workspace">
+
+
+        <!-- =============================================
+             LEFT / TOOL PANEL
+             ============================================= -->
+
+        <aside
+            class="designer-tools"
+            id="designerTools"
+        >
+
+
+            <!-- =========================================
+                 GENERAL ACTIONS
+                 ========================================= -->
+
+            <div class="tool-group">
+
+                <span
+                    class="tool-title"
+                    data-i18n="designActions"
+                >
+                    أدوات التصميم
+                </span>
+
+                <div class="tool-actions">
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="add-text"
+                    >
+                        <span aria-hidden="true">T</span>
+                        <span data-i18n="addText">
+                            إضافة نص
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="duplicate-element"
+                    >
+                        <span aria-hidden="true">＋</span>
+                        <span data-i18n="duplicate">
+                            تكرار
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="delete-element"
+                    >
+                        <span aria-hidden="true">×</span>
+                        <span data-i18n="deleteElement">
+                            حذف العنصر
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 BACKGROUND
+                 ========================================= -->
+
+            <div class="tool-group">
+
+                <span
+                    class="tool-title"
+                    data-i18n="background"
+                >
+                    الخلفية
+                </span>
+
+
+                <label class="tool-button">
+
+                    <span data-i18n="uploadImage">
+                        إضافة صورة
+                    </span>
+
+                    <input
+                        type="file"
+                        id="designerImageInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                </label>
+
+
+                <label
+                    class="control-row"
+                    for="backgroundColor"
+                >
+
+                    <span data-i18n="backgroundColor">
+                        لون الخلفية
+                    </span>
+
+                    <input
+                        type="color"
+                        id="backgroundColor"
+                        value="#080a11"
+                    >
+
+                </label>
+
+
+                <label
+                    class="control-row"
+                    for="backgroundOpacity"
+                >
+
+                    <span data-i18n="backgroundOpacity">
+                        شفافية الخلفية
+                    </span>
+
+                    <input
+                        type="range"
+                        id="backgroundOpacity"
+                        min="0"
+                        max="100"
+                        value="100"
+                    >
+
+                    <output id="backgroundOpacityValue">
+                        100%
+                    </output>
+
+                </label>
+
+            </div>
+
+
+            <!-- =========================================
+                 TEXT CONTENT
+                 ========================================= -->
+
+            <div class="tool-group">
+
+                <span
+                    class="tool-title"
+                    data-i18n="coverText"
+                >
+                    النص
+                </span>
+
+
+                <label
+                    class="field-label"
+                    for="designerTitle"
+                    data-i18n="storyTitle"
+                >
+                    عنوان القصة
+                </label>
+
+                <input
+                    type="text"
+                    id="designerTitle"
+                    data-i18n-placeholder="titlePlaceholder"
+                    placeholder="عنوان القصة"
+                    maxlength="150"
+                >
+
+
+                <label
+                    class="field-label"
+                    for="designerAuthor"
+                    data-i18n="authorName"
+                >
+                    اسم المؤلف
+                </label>
+
+                <input
+                    type="text"
+                    id="designerAuthor"
+                    data-i18n-placeholder="authorPlaceholder"
+                    placeholder="اسم المؤلف"
+                    maxlength="100"
+                >
+
+            </div>
+
+
+            <!-- =========================================
+                 SELECTED ELEMENT
+                 ========================================= -->
+
+            <div
+                class="tool-group selected-element-tools"
+                id="selectedElementTools"
+            >
+
+                <span
+                    class="tool-title"
+                    data-i18n="selectedElement"
+                >
+                    العنصر المحدد
+                </span>
+
+
+                <!-- FONT -->
+
+                <label
+                    class="field-label"
+                    for="elementFont"
+                    data-i18n="font"
+                >
+                    الخط
+                </label>
+
+                <select id="elementFont">
+
+                    <option value="Arial">
+                        Arial
+                    </option>
+
+                    <option value="Georgia">
+                        Georgia
+                    </option>
+
+                    <option value="Times New Roman">
+                        Times New Roman
+                    </option>
+
+                    <option value="Trebuchet MS">
+                        Trebuchet MS
+                    </option>
+
+                    <option value="Verdana">
+                        Verdana
+                    </option>
+
+                    <option value="Courier New">
+                        Courier New
+                    </option>
+
+                </select>
+
+
+                <!-- COLOR -->
+
+                <label
+                    class="control-row"
+                    for="elementColor"
+                >
+
+                    <span data-i18n="textColor">
+                        لون النص
+                    </span>
+
+                    <input
+                        type="color"
+                        id="elementColor"
+                        value="#ffffff"
+                    >
+
+                </label>
+
+
+                <!-- SIZE -->
+
+                <label
+                    class="field-label"
+                    for="elementSize"
+                    data-i18n="fontSize"
+                >
+                    حجم الخط
+                </label>
+
+                <div class="range-control">
+
+                    <input
+                        type="range"
+                        id="elementSize"
+                        min="10"
+                        max="120"
+                        value="38"
+                    >
+
+                    <output id="elementSizeValue">
+                        38
+                    </output>
+
+                </div>
+
+
+                <!-- OPACITY -->
+
+                <label
+                    class="field-label"
+                    for="elementOpacity"
+                    data-i18n="opacity"
+                >
+                    الشفافية
+                </label>
+
+                <div class="range-control">
+
+                    <input
+                        type="range"
+                        id="elementOpacity"
+                        min="0"
+                        max="100"
+                        value="100"
+                    >
+
+                    <output id="elementOpacityValue">
+                        100%
+                    </output>
+
+                </div>
+
+
+                <!-- ROTATION -->
+
+                <label
+                    class="field-label"
+                    for="elementRotation"
+                    data-i18n="rotation"
+                >
+                    الدوران
+                </label>
+
+                <div class="range-control">
+
+                    <input
+                        type="range"
+                        id="elementRotation"
+                        min="-180"
+                        max="180"
+                        value="0"
+                    >
+
+                    <output id="elementRotationValue">
+                        0°
+                    </output>
+
+                </div>
+
+
+                <!-- WEIGHT -->
+
+                <label
+                    class="field-label"
+                    for="elementWeight"
+                    data-i18n="fontWeight"
+                >
+                    سمك الخط
+                </label>
+
+                <select id="elementWeight">
+
+                    <option
+                        value="400"
+                        data-i18n="normal"
+                    >
+                        عادي
+                    </option>
+
+                    <option
+                        value="500"
+                    >
+                        500
+                    </option>
+
+                    <option
+                        value="600"
+                    >
+                        600
+                    </option>
+
+                    <option
+                        value="700"
+                        data-i18n="bold"
+                    >
+                        عريض
+                    </option>
+
+                    <option
+                        value="800"
+                    >
+                        800
+                    </option>
+
+                    <option
+                        value="900"
+                    >
+                        900
+                    </option>
+
+                </select>
+
+
+                <!-- ALIGNMENT -->
+
+                <span
+                    class="field-label"
+                    data-i18n="alignment"
+                >
+                    المحاذاة
+                </span>
+
+                <div class="alignment-buttons">
+
+                    <button
+                        type="button"
+                        class="tool-icon-button"
+                        data-alignment="right"
+                        aria-label="Align right"
+                    >
+                        ≫
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-icon-button"
+                        data-alignment="center"
+                        aria-label="Align center"
+                    >
+                        ≡
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-icon-button"
+                        data-alignment="left"
+                        aria-label="Align left"
+                    >
+                        ≪
+                    </button>
+
+                </div>
+
+
+                <!-- SHADOW -->
+
+                <label class="toggle-row">
+
+                    <input
+                        type="checkbox"
+                        id="elementShadow"
+                    >
+
+                    <span data-i18n="textShadow">
+                        ظل النص
+                    </span>
+
+                </label>
+
+
+                <!-- LETTER SPACING -->
+
+                <label
+                    class="field-label"
+                    for="letterSpacing"
+                    data-i18n="letterSpacing"
+                >
+                    تباعد الحروف
+                </label>
+
+                <div class="range-control">
+
+                    <input
+                        type="range"
+                        id="letterSpacing"
+                        min="-5"
+                        max="20"
+                        value="0"
+                    >
+
+                    <output id="letterSpacingValue">
+                        0
+                    </output>
+
+                </div>
+
+
+                <!-- POSITION -->
+
+                <div class="element-position-actions">
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="center-element"
+                        data-i18n="centerElement"
+                    >
+                        توسيط العنصر
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="reset-element"
+                        data-i18n="resetElement"
+                    >
+                        إعادة ضبط
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 CANVAS HELPERS
+                 ========================================= -->
+
+            <div class="tool-group">
+
+                <span
+                    class="tool-title"
+                    data-i18n="guides"
+                >
+                    الأدلة
+                </span>
+
+                <label class="toggle-row">
+
+                    <input
+                        type="checkbox"
+                        id="showGuides"
+                        checked
+                    >
+
+                    <span data-i18n="showGuides">
+                        إظهار خطوط الإرشاد
+                    </span>
+
+                </label>
+
+
+                <label class="toggle-row">
+
+                    <input
+                        type="checkbox"
+                        id="snapToGuides"
+                        checked
+                    >
+
+                    <span data-i18n="snapToGuides">
+                        الالتصاق بخطوط الإرشاد
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- =========================================
+                 HISTORY
+                 ========================================= -->
+
+            <div class="tool-group">
+
+                <span
+                    class="tool-title"
+                    data-i18n="history"
+                >
+                    التراجع
+                </span>
+
+                <div class="tool-actions">
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="undo"
+                        id="undoButton"
+                    >
+                        ↶
+                        <span data-i18n="undo">
+                            تراجع
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-button"
+                        data-action="redo"
+                        id="redoButton"
+                    >
+                        ↷
+                        <span data-i18n="redo">
+                            إعادة
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =============================================
+             CANVAS AREA
+             ============================================= -->
+
+        <div class="designer-stage">
+
+            <div
+                class="designer-stage-toolbar"
+                aria-label="Designer controls"
+            >
+
+                <button
+                    type="button"
+                    class="stage-tool-button"
+                    data-action="zoom-out"
+                    aria-label="Zoom out"
+                >
+                    −
+                </button>
+
+                <span id="designerZoom">
+                    100%
+                </span>
+
+                <button
+                    type="button"
+                    class="stage-tool-button"
+                    data-action="zoom-in"
+                    aria-label="Zoom in"
+                >
+                    +
+                </button>
+
+                <button
+                    type="button"
+                    class="stage-tool-button"
+                    data-action="reset-view"
+                    data-i18n="resetView"
+                >
+                    إعادة العرض
+                </button>
+
+            </div>
+
+
+            <!-- =========================================
+                 REAL DESIGN CANVAS
+                 ========================================= -->
+
+            <div
+                class="designer-canvas-wrapper"
+                id="designerCanvasWrapper"
+            >
+
+                <div
+                    class="designer-canvas"
+                    id="designerCanvas"
+                    tabindex="0"
+                    aria-label="Cover design canvas"
+                >
+
+                    <!-- BACKGROUND -->
+
+                    <div
+                        class="designer-background"
+                        id="designerBackground"
+                    ></div>
+
+
+                    <!-- OVERLAY -->
+
+                    <div
+                        class="designer-overlay"
+                        id="designerOverlay"
+                    ></div>
+
+
+                    <!-- SAFE AREA -->
+
+                    <div
+                        class="designer-safe-area"
+                        id="designerSafeArea"
+                    ></div>
+
+
+                    <!-- CENTER GUIDES -->
+
+                    <div
+                        class="designer-guide designer-guide-vertical"
+                        id="verticalGuide"
+                    ></div>
+
+                    <div
+                        class="designer-guide designer-guide-horizontal"
+                        id="horizontalGuide"
+                    ></div>
+
+
+                    <!-- TITLE -->
+
+                    <div
+                        class="designer-element designer-title"
+                        id="designerTitlePreview"
+                        data-element="title"
+                        tabindex="0"
+                    >
+
+                        <span class="element-handle"></span>
+
+                        <span class="element-text"></span>
+
+                    </div>
+
+
+                    <!-- AUTHOR -->
+
+                    <div
+                        class="designer-element designer-author"
+                        id="designerAuthorPreview"
+                        data-element="author"
+                        tabindex="0"
+                    >
+
+                        <span class="element-handle"></span>
+
+                        <span class="element-text"></span>
+
+                    </div>
+
+
+                    <!-- ADDITIONAL TEXT ELEMENTS -->
+
+                    <div
+                        class="designer-elements-layer"
+                        id="designerElementsLayer"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 STAGE STATUS
+                 ========================================= -->
+
+            <div
+                class="designer-stage-status"
+                id="designerStageStatus"
+            >
+
+                <span data-i18n="dragHint">
+                    اسحب العناصر وضعها في المكان الذي تريده
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DESIGNER FOOTER
+         ================================================= -->
+
+    <footer class="page-navigation">
+
+        <button
+            type="button"
+            class="secondary-button"
+            data-action="back-main"
+        >
+            <span aria-hidden="true">→</span>
+
+            <span data-i18n="back">
+                رجوع
+            </span>
+        </button>
+
+
+        <button
+            type="button"
+            class="secondary-button"
+            data-action="preview-designer"
+        >
+            <span aria-hidden="true">◉</span>
+
+            <span data-i18n="preview">
+                معاينة
+            </span>
+        </button>
+
+
+        <button
+            type="button"
+            class="primary-button"
+            data-action="save-designer"
+        >
+            <span data-i18n="useCover">
+                استخدام هذا الغلاف
+            </span>
+
+            <span aria-hidden="true">←</span>
+        </button>
+
+    </footer>
+
+</section>
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+        <span id="toastMessage"></span>
+    </div>
+
+</div>
+
+<script src="cover.js"></script>
+
+</body>
+</html>

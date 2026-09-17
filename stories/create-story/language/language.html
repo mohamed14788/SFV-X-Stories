@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SFV-X Games - اختر لغة قصتك"
+    >
+
+    <meta
+        name="theme-color"
+        content="#070812"
+    >
+
+    <title>اختر لغة قصتك | SFV-X Games</title>
+
+    <link rel="stylesheet" href="language.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background">
+        <div class="background-grid"></div>
+
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+
+    <!-- =========================================
+         PAGE
+    ========================================== -->
+
+    <main class="language-page">
+
+        <!-- =====================================
+             TOP BAR
+        ====================================== -->
+
+        <header class="top-bar">
+
+            <a
+                href="../start/start.html"
+                class="back-button"
+                id="backButton"
+                aria-label="العودة"
+            >
+                <span class="back-icon">←</span>
+                <span class="back-text">رجوع</span>
+            </a>
+
+
+            <div class="step-indicator">
+
+                <div class="step active">
+                    <span>1</span>
+                </div>
+
+                <div class="step-line active"></div>
+
+                <div class="step active current">
+                    <span>2</span>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step">
+                    <span>3</span>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step">
+                    <span>4</span>
+                </div>
+
+            </div>
+
+<div class="top-bar-actions">
+
+    <div class="brand-mini">
+        <span class="brand-mark">SFV</span>
+        <span class="brand-x">X</span>
+    </div>
+
+</div>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <section class="language-container">
+
+            <!-- =================================
+                 HEADER
+            ================================== -->
+
+            <div class="page-header">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+
+                    الخطوة 2 من 4
+
+                    <span class="eyebrow-dot"></span>
+                </div>
+
+
+                <h1>
+                    اختر لغة قصتك
+                </h1>
+
+
+                <p>
+                    اختر اللغة الأساسية التي ستُكتب بها قصتك.
+                    يمكنك لاحقًا تحديد البلدان التي تريد استهدافها.
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 LANGUAGE SEARCH
+            ================================== -->
+
+            <div class="language-tools">
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="languageSearch"
+                        placeholder="ابحث عن لغة..."
+                        autocomplete="off"
+                        aria-label="البحث عن لغة"
+                    >
+
+                    <button
+                        type="button"
+                        class="clear-search"
+                        id="clearSearch"
+                        aria-label="مسح البحث"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div class="selected-language" id="selectedLanguage">
+
+                    <span class="selected-icon">
+                        ✓
+                    </span>
+
+                    <span class="selected-text">
+                        لم يتم اختيار لغة بعد
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 LANGUAGES GRID
+            ================================== -->
+
+            <div
+                class="languages-grid"
+                id="languagesGrid"
+            >
+
+                <!-- Arabic -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="ar"
+                    data-name="العربية"
+                    data-native="العربية"
+                    data-direction="rtl"
+                >
+
+                    <span class="language-number">
+                        01
+                    </span>
+
+                    <span class="language-symbol">
+                        ع
+                    </span>
+
+                    <span class="language-name">
+                        العربية
+                    </span>
+
+                    <span class="language-native">
+                        العربية
+                    </span>
+
+                    <span class="language-direction">
+                        RTL
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- English -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="en"
+                    data-name="الإنجليزية"
+                    data-native="English"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        02
+                    </span>
+
+                    <span class="language-symbol">
+                        A
+                    </span>
+
+                    <span class="language-name">
+                        الإنجليزية
+                    </span>
+
+                    <span class="language-native">
+                        English
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- French -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="fr"
+                    data-name="الفرنسية"
+                    data-native="Français"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        03
+                    </span>
+
+                    <span class="language-symbol">
+                        F
+                    </span>
+
+                    <span class="language-name">
+                        الفرنسية
+                    </span>
+
+                    <span class="language-native">
+                        Français
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Spanish -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="es"
+                    data-name="الإسبانية"
+                    data-native="Español"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        04
+                    </span>
+
+                    <span class="language-symbol">
+                        Ñ
+                    </span>
+
+                    <span class="language-name">
+                        الإسبانية
+                    </span>
+
+                    <span class="language-native">
+                        Español
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- German -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="de"
+                    data-name="الألمانية"
+                    data-native="Deutsch"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        05
+                    </span>
+
+                    <span class="language-symbol">
+                        D
+                    </span>
+
+                    <span class="language-name">
+                        الألمانية
+                    </span>
+
+                    <span class="language-native">
+                        Deutsch
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Italian -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="it"
+                    data-name="الإيطالية"
+                    data-native="Italiano"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        06
+                    </span>
+
+                    <span class="language-symbol">
+                        I
+                    </span>
+
+                    <span class="language-name">
+                        الإيطالية
+                    </span>
+
+                    <span class="language-native">
+                        Italiano
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Portuguese -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="pt"
+                    data-name="البرتغالية"
+                    data-native="Português"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        07
+                    </span>
+
+                    <span class="language-symbol">
+                        P
+                    </span>
+
+                    <span class="language-name">
+                        البرتغالية
+                    </span>
+
+                    <span class="language-native">
+                        Português
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Turkish -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="tr"
+                    data-name="التركية"
+                    data-native="Türkçe"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        08
+                    </span>
+
+                    <span class="language-symbol">
+                        T
+                    </span>
+
+                    <span class="language-name">
+                        التركية
+                    </span>
+
+                    <span class="language-native">
+                        Türkçe
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Russian -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="ru"
+                    data-name="الروسية"
+                    data-native="Русский"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        09
+                    </span>
+
+                    <span class="language-symbol">
+                        Р
+                    </span>
+
+                    <span class="language-name">
+                        الروسية
+                    </span>
+
+                    <span class="language-native">
+                        Русский
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Japanese -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="ja"
+                    data-name="اليابانية"
+                    data-native="日本語"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        10
+                    </span>
+
+                    <span class="language-symbol">
+                        文
+                    </span>
+
+                    <span class="language-name">
+                        اليابانية
+                    </span>
+
+                    <span class="language-native">
+                        日本語
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Korean -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="ko"
+                    data-name="الكورية"
+                    data-native="한국어"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        11
+                    </span>
+
+                    <span class="language-symbol">
+                        한
+                    </span>
+
+                    <span class="language-name">
+                        الكورية
+                    </span>
+
+                    <span class="language-native">
+                        한국어
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+
+                <!-- Hindi -->
+
+                <button
+                    type="button"
+                    class="language-card"
+                    data-language="hi"
+                    data-name="الهندية"
+                    data-native="हिन्दी"
+                    data-direction="ltr"
+                >
+
+                    <span class="language-number">
+                        12
+                    </span>
+
+                    <span class="language-symbol">
+                        ह
+                    </span>
+
+                    <span class="language-name">
+                        الهندية
+                    </span>
+
+                    <span class="language-native">
+                        हिन्दी
+                    </span>
+
+                    <span class="language-direction">
+                        LTR
+                    </span>
+
+                    <span class="check-mark">
+                        ✓
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 NO RESULTS
+            ================================== -->
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <div class="no-results-icon">
+                    ?
+                </div>
+
+                <h3>
+                    لم نجد هذه اللغة
+                </h3>
+
+                <p>
+                    جرّب البحث باسم اللغة بالعربية أو بلغتها الأصلية.
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 FOOTER ACTION
+            ================================== -->
+
+            <div class="action-area">
+
+                <div class="action-info">
+
+                    <span class="info-icon">
+                        i
+                    </span>
+
+                    <p>
+                        سيتم استخدام هذه اللغة كلغة أساسية
+                        لقصتك في الخطوات القادمة.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="continue-button disabled"
+                    id="continueButton"
+                    disabled
+                >
+
+                    <span>
+                        متابعة
+                    </span>
+
+                    <span class="continue-arrow">
+                        ←
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TOAST
+        ====================================== -->
+
+        <div
+            class="toast"
+            id="toast"
+            role="alert"
+            aria-live="polite"
+        >
+
+            <span class="toast-icon">
+                !
+            </span>
+
+            <span
+                class="toast-message"
+                id="toastMessage"
+            >
+                يرجى اختيار لغة قصتك أولاً.
+            </span>
+
+        </div>
+
+    </main>
+
+
+    <script src="language.js"></script>
+
+</body>
+</html>

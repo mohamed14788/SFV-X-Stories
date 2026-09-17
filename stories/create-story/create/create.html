@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#05060b"
+    >
+
+    <title>إنشاء سلسلة</title>
+
+    <link
+        rel="stylesheet"
+        href="create.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND
+         ===================================================== -->
+
+    <div class="background-effects" aria-hidden="true">
+        <span class="glow glow-one"></span>
+        <span class="glow glow-two"></span>
+        <span class="glow glow-three"></span>
+        <span class="grid"></span>
+    </div>
+
+
+    <!-- =====================================================
+         PAGE
+         ===================================================== -->
+
+    <main class="create-page">
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="page-header">
+
+            <button
+                id="backButton"
+                class="back-button"
+                type="button"
+                aria-label="العودة"
+            >
+                <span aria-hidden="true">←</span>
+                <span data-i18n="back">رجوع</span>
+            </button>
+
+
+            <div class="language-control">
+
+                <button
+                    id="interfaceLanguageButton"
+                    class="interface-language-button"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span id="interfaceLanguageSymbol">AR</span>
+                    <span id="interfaceLanguageName">
+                        العربية
+                    </span>
+                    <span
+                        class="language-chevron"
+                        aria-hidden="true"
+                    >
+                        ▾
+                    </span>
+                </button>
+
+
+                <div
+                    id="interfaceLanguageMenu"
+                    class="language-menu"
+                    hidden
+                ></div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             TITLE
+             ================================================= -->
+
+        <section class="intro-section">
+
+            <div class="intro-icon" aria-hidden="true">
+                ✦
+            </div>
+
+            <div class="intro-content">
+
+                <span
+                    class="eyebrow"
+                    data-i18n="eyebrow"
+                >
+                    سلسلة جديدة
+                </span>
+
+                <h1 data-i18n="pageTitle">
+                    إنشاء سلسلة جديدة
+                </h1>
+
+                <p data-i18n="pageDescription">
+                    أنشئ سلسلة تجمع كتبك وتمنحها هوية وتنظيمًا واضحًا.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FORM
+             ================================================= -->
+
+        <form
+            id="createSeriesForm"
+            class="create-form"
+            novalidate
+        >
+
+            <!-- =================================================
+                 BASIC INFORMATION
+                 ================================================= -->
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon" aria-hidden="true">
+                        ✦
+                    </div>
+
+                    <div>
+                        <h2 data-i18n="basicInformation">
+                            المعلومات الأساسية
+                        </h2>
+
+                        <p data-i18n="basicInformationDescription">
+                            المعلومات التي ستظهر للقارئ عن السلسلة.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Series Name -->
+
+                <div class="field">
+
+                    <label
+                        for="seriesName"
+                        data-i18n="seriesName"
+                    >
+                        اسم السلسلة
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            id="seriesName"
+                            name="seriesName"
+                            type="text"
+                            maxlength="120"
+                            autocomplete="off"
+                            data-i18n-placeholder="seriesNamePlaceholder"
+                            placeholder="اكتب اسم السلسلة"
+                            required
+                        >
+
+                        <span
+                            id="seriesNameCount"
+                            class="character-count"
+                        >
+                            0 / 120
+                        </span>
+
+                    </div>
+
+                    <p
+                        id="seriesNameError"
+                        class="field-error"
+                        role="alert"
+                        hidden
+                    ></p>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="field">
+
+                    <label
+                        for="seriesDescription"
+                        data-i18n="seriesDescription"
+                    >
+                        وصف السلسلة
+                    </label>
+
+                    <div class="textarea-wrapper">
+
+                        <textarea
+                            id="seriesDescription"
+                            name="seriesDescription"
+                            rows="6"
+                            maxlength="1000"
+                            data-i18n-placeholder="seriesDescriptionPlaceholder"
+                            placeholder="اكتب وصفًا مختصرًا يعرّف القراء بالسلسلة..."
+                        ></textarea>
+
+                        <span
+                            id="seriesDescriptionCount"
+                            class="character-count"
+                        >
+                            0 / 1000
+                        </span>
+
+                    </div>
+
+                    <p
+                        id="seriesDescriptionError"
+                        class="field-error"
+                        role="alert"
+                        hidden
+                    ></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ORGANIZATION
+                 ================================================= -->
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon" aria-hidden="true">
+                        ☷
+                    </div>
+
+                    <div>
+                        <h2 data-i18n="organization">
+                            تنظيم السلسلة
+                        </h2>
+
+                        <p data-i18n="organizationDescription">
+                            حدد الطريقة التي سيتم بها ترتيب كتب السلسلة.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="orderingOptions"
+                    class="choice-grid"
+                    role="radiogroup"
+                    aria-label="طريقة ترتيب السلسلة"
+                >
+
+                    <label class="choice-card">
+
+                        <input
+                            type="radio"
+                            name="ordering"
+                            value="sequential"
+                            checked
+                        >
+
+                        <span class="choice-content">
+
+                            <span
+                                class="choice-icon"
+                                aria-hidden="true"
+                            >
+                                01
+                            </span>
+
+                            <span class="choice-text">
+
+                                <strong data-i18n="sequentialOrder">
+                                    ترتيب متسلسل
+                                </strong>
+
+                                <small data-i18n="sequentialOrderDescription">
+                                    كتاب 1، كتاب 2، كتاب 3...
+                                </small>
+
+                            </span>
+
+                            <span
+                                class="choice-check"
+                                aria-hidden="true"
+                            >
+                                ✓
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="choice-card">
+
+                        <input
+                            type="radio"
+                            name="ordering"
+                            value="independent"
+                        >
+
+                        <span class="choice-content">
+
+                            <span
+                                class="choice-icon"
+                                aria-hidden="true"
+                            >
+                                ∞
+                            </span>
+
+                            <span class="choice-text">
+
+                                <strong data-i18n="independentOrder">
+                                    ترتيب مستقل
+                                </strong>
+
+                                <small data-i18n="independentOrderDescription">
+                                    الكتب تنتمي للسلسلة دون ترتيب إلزامي.
+                                </small>
+
+                            </span>
+
+                            <span
+                                class="choice-check"
+                                aria-hidden="true"
+                            >
+                                ✓
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 KEYWORDS
+                 ================================================= -->
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon" aria-hidden="true">
+                        #
+                    </div>
+
+                    <div>
+                        <h2 data-i18n="keywords">
+                            الكلمات المفتاحية
+                        </h2>
+
+                        <p data-i18n="keywordsDescription">
+                            أضف كلمات تساعد على تصنيف السلسلة والعثور عليها.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="keywords-input-wrapper">
+
+                    <input
+                        id="keywordInput"
+                        type="text"
+                        maxlength="40"
+                        autocomplete="off"
+                        data-i18n-placeholder="keywordPlaceholder"
+                        placeholder="اكتب كلمة ثم اضغط Enter"
+                    >
+
+                    <button
+                        id="addKeywordButton"
+                        type="button"
+                        class="add-keyword-button"
+                    >
+                        <span aria-hidden="true">+</span>
+                        <span data-i18n="add">
+                            إضافة
+                        </span>
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="keywordsList"
+                    class="keywords-list"
+                    aria-live="polite"
+                ></div>
+
+                <p
+                    id="keywordsHint"
+                    class="field-hint"
+                    data-i18n="keywordsHint"
+                >
+                    يمكنك إضافة حتى 15 كلمة.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 COVER
+                 ================================================= -->
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon" aria-hidden="true">
+                        ◈
+                    </div>
+
+                    <div>
+                        <h2 data-i18n="seriesCover">
+                            غلاف السلسلة
+                        </h2>
+
+                        <p data-i18n="seriesCoverDescription">
+                            أضف صورة تمثل هوية السلسلة.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="cover-area">
+
+                    <div
+                        id="coverPreview"
+                        class="cover-preview"
+                    >
+
+                        <div
+                            id="coverPlaceholder"
+                            class="cover-placeholder"
+                        >
+                            <span
+                                class="cover-placeholder-icon"
+                                aria-hidden="true"
+                            >
+                                ◇
+                            </span>
+
+                            <span data-i18n="noCover">
+                                لم تتم إضافة غلاف
+                            </span>
+                        </div>
+
+                        <img
+                            id="coverImage"
+                            alt=""
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <div class="cover-actions">
+
+                        <label
+                            for="coverInput"
+                            class="upload-cover-button"
+                        >
+                            <span aria-hidden="true">↑</span>
+
+                            <span data-i18n="chooseCover">
+                                اختيار صورة
+                            </span>
+                        </label>
+
+                        <input
+                            id="coverInput"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <button
+                            id="removeCoverButton"
+                            class="remove-cover-button"
+                            type="button"
+                            hidden
+                        >
+                            <span aria-hidden="true">×</span>
+                            <span data-i18n="removeCover">
+                                إزالة الصورة
+                            </span>
+                        </button>
+
+                        <p data-i18n="coverHint">
+                            PNG أو JPG أو WEBP — يفضل صورة مربعة عالية الجودة.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="coverError"
+                    class="field-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+            </section>
+
+
+            <!-- =================================================
+                 LIVE SUMMARY
+                 ================================================= -->
+
+            <section
+                id="seriesPreview"
+                class="series-preview"
+            >
+
+                <div class="preview-cover">
+
+                    <img
+                        id="previewCoverImage"
+                        alt=""
+                        hidden
+                    >
+
+                    <span
+                        id="previewCoverPlaceholder"
+                        aria-hidden="true"
+                    >
+                        ◇
+                    </span>
+
+                </div>
+
+
+                <div class="preview-information">
+
+                    <span
+                        class="preview-label"
+                        data-i18n="livePreview"
+                    >
+                        معاينة
+                    </span>
+
+                    <h2
+                        id="previewSeriesName"
+                        data-i18n="previewName"
+                    >
+                        اسم السلسلة
+                    </h2>
+
+                    <p id="previewSeriesDescription">
+                        —
+                    </p>
+
+                    <div
+                        id="previewKeywords"
+                        class="preview-keywords"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ACTIONS
+                 ================================================= -->
+
+            <footer class="form-actions">
+
+                <button
+                    id="saveDraftButton"
+                    class="secondary-action"
+                    type="button"
+                >
+                    <span aria-hidden="true">◇</span>
+
+                    <span data-i18n="saveDraft">
+                        حفظ كمسودة
+                    </span>
+                </button>
+
+
+                <button
+                    id="createButton"
+                    class="primary-action"
+                    type="submit"
+                >
+                    <span data-i18n="createSeries">
+                        إنشاء السلسلة
+                    </span>
+
+                    <span
+                        aria-hidden="true"
+                    >
+                        →
+                    </span>
+                </button>
+
+            </footer>
+
+        </form>
+
+    </main>
+
+
+    <!-- =====================================================
+         LOADING
+         ===================================================== -->
+
+    <div
+        id="loadingOverlay"
+        class="loading-overlay"
+        hidden
+        aria-hidden="true"
+    >
+
+        <div class="loading-content">
+
+            <div class="spinner"></div>
+
+            <span
+                id="loadingText"
+                data-i18n="loading"
+            >
+                جاري الحفظ...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></div>
+
+
+    <script src="create.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تفاصيل القصة | SFV-X Stories</title>
+
+    <link rel="stylesheet" href="details.css">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         PAGE LOADER
+         ========================================================= -->
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text" data-i18n="loading">
+            جاري التحميل...
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         BACKGROUND EFFECTS
+         ========================================================= -->
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="top-header">
+
+        <div class="brand-area">
+
+            <div class="brand-mark">
+                SFV-X
+            </div>
+
+            <div class="brand-divider"></div>
+
+            <div class="brand-section" data-i18n="stories">
+                STORIES
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <!-- Home -->
+            <button
+                type="button"
+                class="header-icon-button"
+                id="homeButton"
+                aria-label="Home"
+                data-i18n-aria="home"
+            >
+                <span>⌂</span>
+            </button>
+
+
+            <!-- Language -->
+            <div class="language-selector">
+
+                <button
+                    type="button"
+                    class="language-button"
+                    id="languageButton"
+                    aria-expanded="false"
+                >
+
+                    <span class="language-symbol" id="currentLanguageSymbol">
+                        ع
+                    </span>
+
+                    <span
+                        class="current-language-name"
+                        id="currentLanguageName"
+                    >
+                        العربية
+                    </span>
+
+                    <span class="language-arrow">
+                        ▾
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="language-menu"
+                    id="languageMenu"
+                    hidden
+                >
+
+                    <div
+                        class="language-menu-header"
+                        data-i18n="interfaceLanguage"
+                    >
+                        لغة الواجهة
+                    </div>
+
+                    <div
+                        class="language-list"
+                        id="languageList"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+         ========================================================= -->
+
+    <main class="main-container">
+
+
+        <!-- =====================================================
+             WIZARD HEADER
+             ===================================================== -->
+
+        <section class="wizard-header">
+
+            <div class="wizard-title-area">
+
+                <div
+                    class="wizard-eyebrow"
+                    data-i18n="createStory"
+                >
+                    CREATE YOUR STORY
+                </div>
+
+                <h1 data-i18n="storyDetails">
+                    تفاصيل القصة
+                </h1>
+
+                <p data-i18n="storyDetailsDescription">
+                    أخبر القراء عن قصتك واجعل عالمك يبدأ من هنا.
+                </p>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="progress-wrapper">
+
+                <div class="progress-line">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+
+                <div class="progress-steps">
+
+                    <div class="progress-step completed">
+                        <span class="step-number">01</span>
+                        <span class="step-label" data-i18n="start">
+                            البداية
+                        </span>
+                    </div>
+
+                    <div class="progress-step completed">
+                        <span class="step-number">02</span>
+                        <span class="step-label" data-i18n="language">
+                            اللغة
+                        </span>
+                    </div>
+
+                    <div class="progress-step completed">
+                        <span class="step-number">03</span>
+                        <span class="step-label" data-i18n="country">
+                            الجمهور
+                        </span>
+                    </div>
+
+                    <div class="progress-step active">
+                        <span class="step-number">04</span>
+                        <span class="step-label" data-i18n="details">
+                            التفاصيل
+                        </span>
+                    </div>
+
+                    <div class="progress-step">
+                        <span class="step-number">05</span>
+                        <span class="step-label" data-i18n="series">
+                            السلسلة
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             STORY LANGUAGE SUMMARY
+             ===================================================== -->
+
+        <section class="story-context-card">
+
+            <div class="context-icon">
+                ✦
+            </div>
+
+            <div class="context-content">
+
+                <span
+                    class="context-label"
+                    data-i18n="storyLanguage"
+                >
+                    لغة القصة
+                </span>
+
+                <strong id="storyLanguageDisplay">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="context-divider"></div>
+
+
+            <div class="context-content">
+
+                <span
+                    class="context-label"
+                    data-i18n="targetAudience"
+                >
+                    الجمهور المستهدف
+                </span>
+
+                <strong id="targetAudienceDisplay">
+                    —
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             DETAILS FORM
+             ===================================================== -->
+
+        <section class="details-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span
+                        class="section-number"
+                        data-i18n="step04"
+                    >
+                        STEP 04
+                    </span>
+
+                    <h2 data-i18n="basicInformation">
+                        المعلومات الأساسية
+                    </h2>
+
+                    <p data-i18n="basicInformationDescription">
+                        أضف المعلومات التي ستعرّف القارئ بقصتك.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="detailsForm" novalidate>
+
+
+                <!-- =================================================
+                     TITLE
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label for="storyTitle">
+
+                        <span data-i18n="storyTitle">
+                            عنوان القصة
+                        </span>
+
+                        <span class="required-mark">
+                            *
+                        </span>
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="storyTitle"
+                            name="storyTitle"
+                            maxlength="120"
+                            autocomplete="off"
+                            data-i18n-placeholder="storyTitlePlaceholder"
+                            placeholder="اكتب عنوان قصتك..."
+                        >
+
+                        <span
+                            class="character-counter"
+                            id="titleCounter"
+                        >
+                            0 / 120
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="field-error"
+                        id="titleError"
+                    ></div>
+
+                    <p
+                        class="field-hint"
+                        data-i18n="storyTitleHint"
+                    >
+                        اختر عنوانًا واضحًا ومميزًا يجذب القارئ.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SUBTITLE
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label for="storySubtitle">
+
+                        <span data-i18n="subtitle">
+                            العنوان الفرعي
+                        </span>
+
+                        <span class="optional-label" data-i18n="optional">
+                            اختياري
+                        </span>
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="storySubtitle"
+                            name="storySubtitle"
+                            maxlength="180"
+                            autocomplete="off"
+                            data-i18n-placeholder="subtitlePlaceholder"
+                            placeholder="أضف عنوانًا فرعيًا..."
+                        >
+
+                        <span
+                            class="character-counter"
+                            id="subtitleCounter"
+                        >
+                            0 / 180
+                        </span>
+
+                    </div>
+
+                    <p
+                        class="field-hint"
+                        data-i18n="subtitleHint"
+                    >
+                        يمكنك استخدامه لتوضيح فكرة القصة أو الجزء الخاص بها.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label for="storyDescription">
+
+                        <span data-i18n="description">
+                            وصف القصة
+                        </span>
+
+                        <span class="required-mark">
+                            *
+                        </span>
+
+                    </label>
+
+                    <div class="textarea-wrapper">
+
+                        <textarea
+                            id="storyDescription"
+                            name="storyDescription"
+                            maxlength="2000"
+                            rows="7"
+                            data-i18n-placeholder="descriptionPlaceholder"
+                            placeholder="اكتب وصفًا جذابًا لقصتك..."
+                        ></textarea>
+
+                        <span
+                            class="character-counter"
+                            id="descriptionCounter"
+                        >
+                            0 / 2000
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="field-error"
+                        id="descriptionError"
+                    ></div>
+
+                    <p
+                        class="field-hint"
+                        data-i18n="descriptionHint"
+                    >
+                        اكتب نبذة تساعد القارئ على معرفة عالم القصة دون كشف الأحداث المهمة.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     GENRE
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label for="storyGenre">
+
+                        <span data-i18n="genre">
+                            نوع القصة
+                        </span>
+
+                        <span class="required-mark">
+                            *
+                        </span>
+
+                    </label>
+
+                    <div class="select-wrapper">
+
+                        <select id="storyGenre" name="storyGenre">
+
+                            <option
+                                value=""
+                                data-i18n="chooseGenre"
+                            >
+                                اختر نوع القصة
+                            </option>
+
+                            <option value="fantasy" data-i18n="genreFantasy">
+                                فانتازيا
+                            </option>
+
+                            <option value="romance" data-i18n="genreRomance">
+                                رومانسي
+                            </option>
+
+                            <option value="mystery" data-i18n="genreMystery">
+                                غموض
+                            </option>
+
+                            <option value="thriller" data-i18n="genreThriller">
+                                إثارة وتشويق
+                            </option>
+
+                            <option value="horror" data-i18n="genreHorror">
+                                رعب
+                            </option>
+
+                            <option value="adventure" data-i18n="genreAdventure">
+                                مغامرة
+                            </option>
+
+                            <option value="science-fiction" data-i18n="genreScienceFiction">
+                                خيال علمي
+                            </option>
+
+                            <option value="historical" data-i18n="genreHistorical">
+                                تاريخي
+                            </option>
+
+                            <option value="drama" data-i18n="genreDrama">
+                                دراما
+                            </option>
+
+                            <option value="crime" data-i18n="genreCrime">
+                                جريمة
+                            </option>
+
+                            <option value="comedy" data-i18n="genreComedy">
+                                كوميديا
+                            </option>
+
+                            <option value="literary" data-i18n="genreLiterary">
+                                أدبي
+                            </option>
+
+                            <option value="other" data-i18n="genreOther">
+                                أخرى
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div
+                        class="field-error"
+                        id="genreError"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TAGS
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label for="storyTags">
+
+                        <span data-i18n="tags">
+                            الكلمات المفتاحية
+                        </span>
+
+                        <span class="optional-label" data-i18n="optional">
+                            اختياري
+                        </span>
+
+                    </label>
+
+                    <div class="tags-input-wrapper">
+
+                        <div
+                            class="tags-container"
+                            id="tagsContainer"
+                        ></div>
+
+                        <input
+                            type="text"
+                            id="tagInput"
+                            maxlength="40"
+                            autocomplete="off"
+                            data-i18n-placeholder="tagsPlaceholder"
+                            placeholder="اكتب كلمة واضغط Enter..."
+                        >
+
+                    </div>
+
+                    <p
+                        class="field-hint"
+                        data-i18n="tagsHint"
+                    >
+                        أضف كلمات تساعد القراء على اكتشاف قصتك.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     AGE RATING
+                     ================================================= -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <span data-i18n="ageRating">
+                            الفئة العمرية
+                        </span>
+
+                        <span class="required-mark">
+                            *
+                        </span>
+
+                    </label>
+
+
+                    <div class="age-options">
+
+                        <label class="age-option">
+
+                            <input
+                                type="radio"
+                                name="ageRating"
+                                value="all"
+                            >
+
+                            <span class="age-option-content">
+
+                                <strong data-i18n="ageAll">
+                                    لجميع الأعمار
+                                </strong>
+
+                                <small data-i18n="ageAllDescription">
+                                    محتوى مناسب للجميع
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="age-option">
+
+                            <input
+                                type="radio"
+                                name="ageRating"
+                                value="13"
+                            >
+
+                            <span class="age-option-content">
+
+                                <strong data-i18n="age13">
+                                    +13
+                                </strong>
+
+                                <small data-i18n="age13Description">
+                                    للمراهقين وما فوق
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="age-option">
+
+                            <input
+                                type="radio"
+                                name="ageRating"
+                                value="16"
+                            >
+
+                            <span class="age-option-content">
+
+                                <strong data-i18n="age16">
+                                    +16
+                                </strong>
+
+                                <small data-i18n="age16Description">
+                                    محتوى ناضج
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="age-option">
+
+                            <input
+                                type="radio"
+                                name="ageRating"
+                                value="18"
+                            >
+
+                            <span class="age-option-content">
+
+                                <strong data-i18n="age18">
+                                    +18
+                                </strong>
+
+                                <small data-i18n="age18Description">
+                                    للبالغين فقط
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <div
+                        class="field-error"
+                        id="ageError"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FORM ACTIONS
+                     ================================================= -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="backButton"
+                    >
+                        <span class="button-arrow back-arrow">←</span>
+
+                        <span data-i18n="back">
+                            رجوع
+                        </span>
+                    </button>
+
+
+                    <div class="action-right">
+
+                        <button
+                            type="button"
+                            class="save-button"
+                            id="saveDraftButton"
+                        >
+                            <span>💾</span>
+
+                            <span data-i18n="saveDraft">
+                                حفظ كمسودة
+                            </span>
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="continueButton"
+                        >
+
+                            <span data-i18n="continue">
+                                متابعة
+                            </span>
+
+                            <span class="button-arrow next-arrow">
+                                ←
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         SAVE NOTIFICATION
+         ========================================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+        aria-live="polite"
+    >
+
+        <span class="toast-icon">
+            ✓
+        </span>
+
+        <span id="toastMessage">
+            تم الحفظ
+        </span>
+
+    </div>
+
+
+    <script src="details.js"></script>
+
+</body>
+</html>

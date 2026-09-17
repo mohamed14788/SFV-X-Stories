@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="SFV-X Stories — أنشئ قصتك، اكتب عالمك، وشارك خيالك مع القراء."
+    >
+
+    <meta
+        name="theme-color"
+        content="#05070d"
+    >
+
+    <title>أنشئ قصتك | SFV-X Stories</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="start.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================================
+         BACKGROUND EFFECTS
+    ========================================================== -->
+
+    <div
+        class="background"
+        aria-hidden="true"
+    >
+        <div class="background-grid"></div>
+
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+
+        <div class="particles">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         APPLICATION
+    ========================================================== -->
+
+    <div
+        class="app-shell"
+        id="appShell"
+    >
+
+        <!-- =====================================================
+             TOP NAVIGATION
+        ====================================================== -->
+
+        <header class="topbar">
+
+            <div class="brand-area">
+
+                <a
+                    href="../../../index.html"
+                    class="brand"
+                    aria-label="SFV-X Stories"
+                >
+
+                    <span class="brand-mark">
+                        <span class="brand-mark-inner">X</span>
+                    </span>
+
+                    <span class="brand-text">
+                        <strong>SFV-X</strong>
+                        <small>STORIES</small>
+                    </span>
+
+                </a>
+
+                <div class="section-divider"></div>
+
+                <div
+                    class="current-section"
+                    data-i18n="nav.createStory"
+                >
+                    إنشاء قصتك
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="language-button"
+                    id="languageButton"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span class="language-icon">◎</span>
+
+                    <span
+                        id="currentLanguageLabel"
+                        data-i18n="language.arabic"
+                    >
+                        العربية
+                    </span>
+
+                    <span class="chevron">⌄</span>
+                </button>
+
+
+                <div
+                    class="language-menu"
+                    id="languageMenu"
+                    aria-hidden="true"
+                >
+
+                    <button
+                        type="button"
+                        class="language-option active"
+                        data-language="ar"
+                    >
+                        <span>🇪🇬</span>
+                        <span>العربية</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="language-option"
+                        data-language="en"
+                    >
+                        <span>🇺🇸</span>
+                        <span>English</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="language-option"
+                        data-language="fr"
+                    >
+                        <span>🇫🇷</span>
+                        <span>Français</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="language-option"
+                        data-language="es"
+                    >
+                        <span>🇪🇸</span>
+                        <span>Español</span>
+                    </button>
+
+                </div>
+
+
+                <a
+                    href="../../../index.html"
+                    class="close-button"
+                    aria-label="العودة"
+                    data-i18n-aria="nav.back"
+                >
+                    <span>×</span>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+        <main class="main-content">
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <section class="hero-section">
+
+                <div class="hero-badge">
+
+                    <span class="badge-dot"></span>
+
+                    <span data-i18n="hero.badge">
+                        SFV-X STORY CREATOR
+                    </span>
+
+                </div>
+
+
+                <h1 class="hero-title">
+
+                    <span
+                        class="hero-title-small"
+                        data-i18n="hero.smallTitle"
+                    >
+                        حوّل خيالك إلى
+                    </span>
+
+                    <span
+                        class="hero-title-main"
+                        data-i18n="hero.mainTitle"
+                    >
+                        عالم يُروى
+                    </span>
+
+                </h1>
+
+
+                <p
+                    class="hero-description"
+                    data-i18n="hero.description"
+                >
+                    ابدأ قصتك بالطريقة التي تناسبك. اكتب من الصفر،
+                    استورد عملك، أو تابع مسودة توقفت عندها.
+                </p>
+
+
+                <div class="hero-meta">
+
+                    <div class="meta-item">
+                        <span class="meta-icon">✦</span>
+                        <span data-i18n="hero.meta1">
+                            كتابة مباشرة
+                        </span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="meta-icon">◈</span>
+                        <span data-i18n="hero.meta2">
+                            حفظ تلقائي
+                        </span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="meta-icon">∞</span>
+                        <span data-i18n="hero.meta3">
+                            فصول ومسودات
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CREATION OPTIONS
+            ================================================== -->
+
+            <section
+                class="creation-section"
+                aria-labelledby="creationHeading"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <span
+                            class="section-eyebrow"
+                            data-i18n="creation.eyebrow"
+                        >
+                            اختر نقطة البداية
+                        </span>
+
+                        <h2
+                            id="creationHeading"
+                            data-i18n="creation.title"
+                        >
+                            كيف تريد إنشاء قصتك؟
+                        </h2>
+                    </div>
+
+                    <div class="step-indicator">
+
+                        <span class="step-number">01</span>
+
+                        <span
+                            class="step-label"
+                            data-i18n="creation.step"
+                        >
+                            البداية
+                        </span>
+
+                        <span class="step-line"></span>
+
+                        <span class="step-total">10</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="creation-grid">
+
+                    <!-- =========================================
+                         WRITE FROM SCRATCH
+                    ========================================== -->
+
+                    <article
+                        class="creation-card featured-card"
+                        data-option="write"
+                        tabindex="0"
+                    >
+
+                        <div class="card-glow"></div>
+
+                        <div class="card-top">
+
+                            <span class="card-number">
+                                01
+                            </span>
+
+                            <span class="recommended-badge">
+                                <span>✦</span>
+                                <span data-i18n="cards.recommended">
+                                    الموصى به
+                                </span>
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-icon-wrapper">
+
+                            <div class="card-icon">
+                                <span>✍</span>
+                            </div>
+
+                        </div>
+
+
+                        <h3
+                            data-i18n="cards.write.title"
+                        >
+                            اكتب قصتك
+                        </h3>
+
+
+                        <p
+                            data-i18n="cards.write.description"
+                        >
+                            ابدأ من صفحة بيضاء واكتب قصتك مباشرة
+                            داخل محرر SFV-X المتطور.
+                        </p>
+
+
+                        <ul class="card-features">
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.write.feature1">
+                                    محرر كتابة متطور
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.write.feature2">
+                                    حفظ تلقائي للمسودة
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.write.feature3">
+                                    إضافة الفصول لاحقًا
+                                </span>
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            type="button"
+                            class="card-action primary-action"
+                            data-action="write"
+                        >
+
+                            <span data-i18n="cards.write.button">
+                                ابدأ الكتابة
+                            </span>
+
+                            <span class="action-arrow">←</span>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- =========================================
+                         IMPORT FILE
+                    ========================================== -->
+
+                    <article
+                        class="creation-card"
+                        data-option="import"
+                        tabindex="0"
+                    >
+
+                        <div class="card-top">
+
+                            <span class="card-number">
+                                02
+                            </span>
+
+                            <span class="format-badge">
+                                DOCX · PDF · TXT · EPUB
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-icon-wrapper">
+
+                            <div class="card-icon">
+                                <span>▣</span>
+                            </div>
+
+                        </div>
+
+
+                        <h3
+                            data-i18n="cards.import.title"
+                        >
+                            استورد قصتك
+                        </h3>
+
+
+                        <p
+                            data-i18n="cards.import.description"
+                        >
+                            لديك قصة مكتوبة بالفعل؟ ارفع ملفك
+                            ودع SFV-X يساعدك على تنظيمها إلى فصول.
+                        </p>
+
+
+                        <ul class="card-features">
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.import.feature1">
+                                    DOCX و PDF و TXT و EPUB
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.import.feature2">
+                                    تنظيم الكتاب إلى فصول
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.import.feature3">
+                                    مراجعة المحتوى قبل الحفظ
+                                </span>
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            type="button"
+                            class="card-action secondary-action"
+                            data-action="import"
+                        >
+
+                            <span data-i18n="cards.import.button">
+                                استيراد ملف
+                            </span>
+
+                            <span class="action-arrow">←</span>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- =========================================
+                         CONTINUE DRAFT
+                    ========================================== -->
+
+                    <article
+                        class="creation-card"
+                        data-option="draft"
+                        tabindex="0"
+                    >
+
+                        <div class="card-top">
+
+                            <span class="card-number">
+                                03
+                            </span>
+
+                            <span class="draft-count-badge">
+                                <span id="draftCount">0</span>
+                                <span data-i18n="cards.draft.saved">
+                                    مسودة محفوظة
+                                </span>
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-icon-wrapper">
+
+                            <div class="card-icon">
+                                <span>↻</span>
+                            </div>
+
+                        </div>
+
+
+                        <h3
+                            data-i18n="cards.draft.title"
+                        >
+                            أكمل مسودة
+                        </h3>
+
+
+                        <p
+                            data-i18n="cards.draft.description"
+                        >
+                            توقفت في منتصف الطريق؟ مسوداتك محفوظة.
+                            عد إلى آخر مكان توقفت عنده وأكمل الكتابة.
+                        </p>
+
+
+                        <ul class="card-features">
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.draft.feature1">
+                                    استكمال من آخر موضع
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.draft.feature2">
+                                    محفوظات الإصدارات
+                                </span>
+                            </li>
+
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span data-i18n="cards.draft.feature3">
+                                    لا تفقد ما كتبته
+                                </span>
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            type="button"
+                            class="card-action secondary-action"
+                            data-action="draft"
+                        >
+
+                            <span data-i18n="cards.draft.button">
+                                عرض المسودات
+                            </span>
+
+                            <span class="action-arrow">←</span>
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DRAFT PREVIEW
+            ================================================== -->
+
+            <section
+                class="draft-section hidden"
+                id="draftSection"
+                aria-labelledby="draftHeading"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span
+                            class="section-eyebrow"
+                            data-i18n="drafts.eyebrow"
+                        >
+                            محفوظة لك
+                        </span>
+
+                        <h2
+                            id="draftHeading"
+                            data-i18n="drafts.title"
+                        >
+                            استكمل من حيث توقفت
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="text-button"
+                        id="hideDraftsButton"
+                        data-i18n="drafts.hide"
+                    >
+                        إخفاء
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="draft-list"
+                    id="draftList"
+                >
+                    <!-- JavaScript will render drafts here -->
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 INFORMATION STRIP
+            ================================================== -->
+
+            <section class="info-strip">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div class="info-content">
+
+                    <strong
+                        data-i18n="info.title"
+                    >
+                        لا تقلق بشأن إكمال القصة الآن
+                    </strong>
+
+                    <p
+                        data-i18n="info.description"
+                    >
+                        يمكنك حفظ عملك كمسودة في أي وقت والعودة
+                        إليه لاحقًا. لن تحتاج إلى البدء من جديد.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-brand">
+                SFV-X <span>STORIES</span>
+            </div>
+
+            <div
+                class="footer-text"
+                data-i18n="footer.text"
+            >
+                اصنع. اكتب. انشر. دع قصتك تعيش.
+            </div>
+
+            <div class="footer-status">
+
+                <span class="status-dot"></span>
+
+                <span
+                    data-i18n="footer.status"
+                >
+                    نظام القصص متصل
+                </span>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================================================
+         IMPORT FILE MODAL
+    ========================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="importModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="importModalTitle"
+        >
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeImportModal"
+                aria-label="إغلاق"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-icon">
+                ▣
+            </div>
+
+
+            <h2
+                id="importModalTitle"
+                data-i18n="importModal.title"
+            >
+                استيراد قصتك
+            </h2>
+
+
+            <p
+                data-i18n="importModal.description"
+            >
+                اختر ملف القصة من جهازك. يمكنك تنظيمه إلى فصول
+                في الخطوات التالية.
+            </p>
+
+
+            <label
+                class="upload-zone"
+                for="storyFileInput"
+                id="uploadZone"
+            >
+
+                <span class="upload-icon">
+                    ↑
+                </span>
+
+                <strong
+                    data-i18n="importModal.dropTitle"
+                >
+                    اسحب الملف هنا
+                </strong>
+
+                <span
+                    data-i18n="importModal.dropSubtitle"
+                >
+                    أو اضغط لاختيار ملف
+                </span>
+
+                <small>
+                    DOCX · PDF · TXT · EPUB
+                </small>
+
+                <input
+                    type="file"
+                    id="storyFileInput"
+                    accept=".docx,.pdf,.txt,.epub"
+                    hidden
+                >
+
+            </label>
+
+
+            <div
+                class="selected-file hidden"
+                id="selectedFile"
+            >
+
+                <span class="selected-file-icon">
+                    ◫
+                </span>
+
+                <div class="selected-file-info">
+
+                    <strong id="selectedFileName">
+                        -
+                    </strong>
+
+                    <small id="selectedFileSize">
+                        -
+                    </small>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="removeSelectedFile"
+                    class="remove-file"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="modal-button ghost"
+                    id="cancelImport"
+                    data-i18n="importModal.cancel"
+                >
+                    إلغاء
+                </button>
+
+                <button
+                    type="button"
+                    class="modal-button primary"
+                    id="continueImport"
+                    disabled
+                    data-i18n="importModal.continue"
+                >
+                    متابعة
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION / TOAST
+    ========================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+        aria-hidden="true"
+    >
+
+        <span
+            class="toast-icon"
+            id="toastIcon"
+        >
+            ✓
+        </span>
+
+        <span
+            class="toast-message"
+            id="toastMessage"
+        >
+            تم الحفظ
+        </span>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOADING SCREEN
+    ========================================================== -->
+
+    <div
+        class="page-loader"
+        id="pageLoader"
+        aria-hidden="true"
+    >
+
+        <div class="loader-logo">
+            <span>SFV-X</span>
+        </div>
+
+        <div class="loader-line">
+            <span></span>
+        </div>
+
+        <p data-i18n="loader.loading">
+            جاري تجهيز مساحة الكتابة...
+        </p>
+
+    </div>
+
+
+    <script
+        src="start.js"
+        defer
+    ></script>
+
+</body>
+</html>

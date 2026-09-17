@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Choose the target audience and countries for your story on SFV-X Stories."
+    >
+
+    <meta
+        name="theme-color"
+        content="#05060b"
+    >
+
+    <title>الجمهور المستهدف | SFV-X Stories</title>
+
+    <link
+        rel="stylesheet"
+        href="country.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND
+         ===================================================== -->
+
+    <div
+        class="background-effects"
+        aria-hidden="true"
+    >
+        <div class="background-grid"></div>
+        <div class="background-glow glow-cyan"></div>
+        <div class="background-glow glow-purple"></div>
+        <div class="background-glow glow-pink"></div>
+    </div>
+
+
+    <!-- =====================================================
+         APP
+         ===================================================== -->
+
+    <main class="country-page">
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="top-header">
+
+            <button
+                type="button"
+                class="back-button"
+                id="backButton"
+                aria-label="Go back"
+            >
+                <span
+                    class="back-arrow"
+                    aria-hidden="true"
+                >←</span>
+
+                <span
+                    class="back-text"
+                    data-i18n="back"
+                >رجوع</span>
+            </button>
+
+
+            <a
+                href="#"
+                class="brand"
+                id="brandLink"
+                aria-label="SFV-X Stories"
+            >
+                <div class="brand-logo">
+                    <span class="brand-logo-main">SFV</span>
+                    <span class="brand-logo-line"></span>
+                </div>
+
+                <div class="brand-name">
+                    <strong>SFV-X</strong>
+                    <span>STORIES</span>
+                </div>
+            </a>
+
+
+            <div class="header-right">
+
+                <button
+                    type="button"
+                    class="interface-language-button"
+                    id="interfaceLanguageButton"
+                    aria-label="Change interface language"
+                    aria-expanded="false"
+                >
+                    <span
+                        class="interface-language-icon"
+                        aria-hidden="true"
+                    >◎</span>
+
+                    <span id="interfaceLanguageLabel">
+                        العربية
+                    </span>
+
+                    <span
+                        class="interface-language-arrow"
+                        aria-hidden="true"
+                    >▾</span>
+                </button>
+
+
+                <div class="step-indicator">
+                    <span class="step-number">3</span>
+
+                    <span
+                        class="step-label"
+                        data-i18n="stepOf"
+                    >من 7</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             LANGUAGE MENU
+             ================================================= -->
+
+        <div
+            class="language-menu"
+            id="languageMenu"
+            hidden
+        >
+            <div class="language-menu-header">
+
+                <strong data-i18n="interfaceLanguage">
+                    لغة الواجهة
+                </strong>
+
+                <button
+                    type="button"
+                    id="closeLanguageMenu"
+                    aria-label="Close"
+                >×</button>
+
+            </div>
+
+            <div
+                class="language-menu-list"
+                id="languageMenuList"
+            ></div>
+        </div>
+
+
+        <!-- =================================================
+             CONTENT
+             ================================================= -->
+
+        <section class="page-content">
+
+            <!-- =================================================
+                 HERO
+                 ================================================= -->
+
+            <section class="hero-section">
+
+                <div class="hero-badge">
+
+                    <span
+                        class="hero-badge-icon"
+                        aria-hidden="true"
+                    >◈</span>
+
+                    <span data-i18n="audienceBadge">
+                        الجمهور المستهدف
+                    </span>
+
+                </div>
+
+
+                <h1 data-i18n="pageTitle">
+                    أين تريد أن تصل قصتك؟
+                </h1>
+
+
+                <p
+                    class="hero-description"
+                    data-i18n="pageDescription"
+                >
+                    اختر الجمهور والدول التي تريد أن تصل إليها قصتك.
+                    سنقترح عليك الدول المناسبة بناءً على لغة قصتك،
+                    ويمكِنُك تعديل الاختيار كما تريد.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 STORY LANGUAGE CARD
+                 ================================================= -->
+
+            <section class="story-language-card">
+
+                <div class="story-language-icon">
+                    <span id="storyLanguageSymbol">ع</span>
+                </div>
+
+
+                <div class="story-language-content">
+
+                    <span
+                        class="story-language-label"
+                        data-i18n="storyLanguage"
+                    >
+                        لغة القصة
+                    </span>
+
+                    <strong id="storyLanguageName">
+                        العربية
+                    </strong>
+
+                    <small id="storyLanguageExplanation">
+                        هذه هي اللغة التي ستُكتب بها قصتك.
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="change-story-language"
+                    id="changeStoryLanguageButton"
+                >
+                    <span data-i18n="change">تغيير</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
+
+            </section>
+
+
+            <!-- =================================================
+                 TARGETING
+                 ================================================= -->
+
+            <section class="targeting-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span
+                            class="section-kicker"
+                            data-i18n="targeting"
+                        >
+                            إعدادات الاستهداف
+                        </span>
+
+                        <h2 data-i18n="chooseAudience">
+                            اختر جمهور قصتك
+                        </h2>
+                    </div>
+
+
+                    <div
+                        class="selection-count"
+                        id="selectionCount"
+                    >0</div>
+
+                </div>
+
+
+                <!-- =================================================
+                     TARGETING OPTIONS
+                     ================================================= -->
+
+                <div class="targeting-options">
+
+                    <!-- =================================================
+                         1. LANGUAGE SPEAKING AUDIENCE
+                         ================================================= -->
+
+                    <button
+                        type="button"
+                        class="target-option"
+                        id="languageAudienceOption"
+                        data-mode="language"
+                        aria-pressed="false"
+                    >
+
+                        <div class="target-option-icon">
+                            <span id="languageAudienceIcon">◉</span>
+                        </div>
+
+                        <div class="target-option-content">
+
+                            <strong id="languageAudienceTitle">
+                                جميع الدول الناطقة بالعربية
+                            </strong>
+
+                            <span id="languageAudienceDescription">
+                                الدول التي يوجد فيها جمهور حقيقي يتحدث لغة القصة.
+                            </span>
+
+                        </div>
+
+                        <div class="radio-indicator">
+                            <span></span>
+                        </div>
+
+                    </button>
+
+
+                    <!-- =================================================
+                         2. ARAB WORLD
+                         ================================================= -->
+
+                    <button
+                        type="button"
+                        class="target-option arab-world-option"
+                        id="arabWorldOption"
+                        data-mode="arab-world"
+                        aria-pressed="false"
+                    >
+
+                        <div class="target-option-icon arab-icon">
+                            🌙
+                        </div>
+
+                        <div class="target-option-content">
+
+                            <strong data-i18n="arabWorld">
+                                العالم العربي
+                            </strong>
+
+                            <span data-i18n="arabWorldDescription">
+                                الدول العربية الـ22 فقط.
+                            </span>
+
+                        </div>
+
+                        <div class="radio-indicator">
+                            <span></span>
+                        </div>
+
+                    </button>
+
+
+                    <!-- =================================================
+                         3. SPECIFIC COUNTRIES
+                         ================================================= -->
+
+                    <button
+                        type="button"
+                        class="target-option"
+                        id="specificCountriesOption"
+                        data-mode="specific"
+                        aria-pressed="false"
+                    >
+
+                        <div class="target-option-icon">
+                            ⌖
+                        </div>
+
+                        <div class="target-option-content">
+
+                            <strong data-i18n="specificCountries">
+                                دول محددة
+                            </strong>
+
+                            <span data-i18n="specificCountriesDescription">
+                                اختر من جميع الدول الموجودة في قاعدة الدول.
+                            </span>
+
+                        </div>
+
+                        <div class="radio-indicator">
+                            <span></span>
+                        </div>
+
+                    </button>
+
+
+                    <!-- =================================================
+                         4. ALL COUNTRIES / WORLD
+                         ================================================= -->
+
+                    <button
+                        type="button"
+                        class="target-option"
+                        id="worldOption"
+                        data-mode="world"
+                        aria-pressed="false"
+                    >
+
+                        <div class="target-option-icon world-icon">
+                            🌎
+                        </div>
+
+                        <div class="target-option-content">
+
+                            <strong data-i18n="world">
+                                جميع الدول
+                            </strong>
+
+                            <span data-i18n="worldDescription">
+                                تحديد جميع الدول الموجودة في قاعدة الدول.
+                            </span>
+
+                        </div>
+
+                        <div class="radio-indicator">
+                            <span></span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     COUNTRY SELECTOR
+                     ================================================= -->
+
+                <div
+                    class="country-selector"
+                    id="countrySelector"
+                    hidden
+                >
+
+                    <div class="country-selector-header">
+
+                        <div>
+
+                            <h3 data-i18n="selectCountries">
+                                اختر الدول
+                            </h3>
+
+                            <p data-i18n="selectCountriesDescription">
+                                يمكنك اختيار دولة واحدة أو عدة دول من جميع الدول الموجودة في قاعدة البيانات.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            class="visible-country-count"
+                            id="visibleCountryCount"
+                        >0</span>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-box">
+
+                        <span
+                            class="search-icon"
+                            aria-hidden="true"
+                        >⌕</span>
+
+                        <input
+                            type="search"
+                            id="countrySearch"
+                            data-i18n-placeholder="searchCountry"
+                            placeholder="ابحث عن دولة..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-search"
+                            id="clearSearch"
+                            aria-label="Clear search"
+                            hidden
+                        >×</button>
+
+                    </div>
+
+
+                    <!-- SELECTION TOOLS -->
+
+                    <div class="country-tools">
+
+                        <button
+                            type="button"
+                            id="selectAllCountriesButton"
+                            data-i18n="selectAll"
+                        >
+                            تحديد الكل
+                        </button>
+
+                        <button
+                            type="button"
+                            id="selectVisibleButton"
+                            data-i18n="selectVisible"
+                        >
+                            تحديد الظاهر
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clearCountriesButton"
+                            data-i18n="clearSelection"
+                        >
+                            إلغاء الكل
+                        </button>
+
+                    </div>
+
+
+                    <!-- COUNTRY LIST -->
+
+                    <div
+                        class="countries-grid"
+                        id="countriesGrid"
+                    ></div>
+
+
+                    <!-- EMPTY -->
+
+                    <div
+                        class="empty-countries"
+                        id="emptyCountries"
+                        hidden
+                    >
+
+                        <div class="empty-icon">⌕</div>
+
+                        <strong data-i18n="noCountryFound">
+                            لم يتم العثور على دولة
+                        </strong>
+
+                        <span data-i18n="tryAnotherSearch">
+                            جرّب كلمة بحث أخرى.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SUMMARY
+                 ================================================= -->
+
+            <section
+                class="selection-summary"
+                id="selectionSummary"
+            >
+
+                <div class="summary-symbol">✦</div>
+
+
+                <div class="summary-content">
+
+                    <span
+                        class="summary-label"
+                        data-i18n="currentSelection"
+                    >
+                        الاختيار الحالي
+                    </span>
+
+                    <strong id="summaryTitle">
+                        لم يتم اختيار الجمهور
+                    </strong>
+
+                    <p id="summaryDescription">
+                        اختر طريقة استهداف للمتابعة.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 NAVIGATION
+                 ================================================= -->
+
+            <div class="navigation-actions">
+
+                <button
+                    type="button"
+                    class="previous-button"
+                    id="previousButton"
+                >
+                    <span aria-hidden="true">←</span>
+
+                    <span data-i18n="previous">
+                        السابق
+                    </span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="continue-button"
+                    id="continueButton"
+                    disabled
+                >
+
+                    <span data-i18n="continue">
+                        متابعة
+                    </span>
+
+                    <span
+                        class="continue-arrow"
+                        aria-hidden="true"
+                    >→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TOAST
+             ================================================= -->
+
+        <div
+            class="toast"
+            id="toast"
+            role="alert"
+            aria-live="polite"
+        >
+
+            <span
+                class="toast-icon"
+                id="toastIcon"
+            >✓</span>
+
+            <span id="toastMessage"></span>
+
+        </div>
+
+
+        <!-- =================================================
+             LOADING
+             ================================================= -->
+
+        <div
+            class="page-loader"
+            id="pageLoader"
+            hidden
+        >
+
+            <div class="loader-spinner"></div>
+
+            <span data-i18n="loading">
+                جاري التحميل...
+            </span>
+
+        </div>
+
+    </main>
+
+
+    <script src="country.js"></script>
+
+</body>
+</html>

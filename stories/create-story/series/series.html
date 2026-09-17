@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#05060b"
+    >
+
+    <title>SFV-X Games</title>
+
+    <link
+        rel="stylesheet"
+        href="series.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================================
+         PAGE LOADER
+         ========================================================= -->
+
+    <div
+        id="pageLoader"
+        class="page-loader"
+        aria-hidden="true"
+    >
+        <div class="loader-box">
+
+            <div class="loader-spinner"></div>
+
+            <div
+                id="loaderText"
+                class="loader-text"
+            >
+                جاري التحميل...
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         TOAST
+         ========================================================= -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =========================================================
+         APP
+         ========================================================= -->
+
+    <main
+        id="seriesApp"
+        class="series-app"
+    >
+
+        <!-- =====================================================
+             TOP BAR
+             ===================================================== -->
+
+        <header class="top-bar">
+
+            <button
+                id="backButton"
+                class="icon-button"
+                type="button"
+                aria-label="رجوع"
+            >
+                <span aria-hidden="true">←</span>
+            </button>
+
+
+            <div class="step-info">
+
+                <div
+                    id="stepLabel"
+                    class="step-label"
+                >
+                    5
+                </div>
+
+                <div
+                    id="stepTitle"
+                    class="step-title"
+                >
+                    بنية العمل
+                </div>
+
+            </div>
+
+
+            <button
+                id="interfaceLanguageButton"
+                class="interface-language-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="languageMenu"
+            >
+                <span
+                    id="interfaceLanguageSymbol"
+                    class="language-symbol"
+                >
+                   AR
+                </span>
+
+                <span
+                    id="interfaceLanguageName"
+                    class="language-name"
+                >
+                    العربية
+                </span>
+
+                <span
+                    class="language-arrow"
+                    aria-hidden="true"
+                >
+                    ▾
+                </span>
+            </button>
+
+
+            <div
+                id="languageMenu"
+                class="language-menu"
+                hidden
+            >
+                <div
+                    id="languageMenuList"
+                    class="language-menu-list"
+                ></div>
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             PROGRESS
+             ===================================================== -->
+
+        <div class="progress-wrapper">
+
+            <div class="progress-track">
+
+                <div
+                    id="progressBar"
+                    class="progress-bar"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PAGE HEADER
+             ===================================================== -->
+
+        <section class="page-header">
+
+            <div class="header-icon">
+                <span aria-hidden="true">📚</span>
+            </div>
+
+            <div class="header-content">
+
+                <h1
+                    id="pageTitle"
+                    class="page-title"
+                >
+                    كيف تريد تنظيم عملك؟
+                </h1>
+
+                <p
+                    id="pageDescription"
+                    class="page-description"
+                >
+                    اختر البنية المناسبة لقصتك قبل الانتقال إلى الخطوات التالية.
+                </p>
+
+            </div>
+
+        </section>
+
+
+      
+
+        <!-- =====================================================
+             WORK TYPES
+             ===================================================== -->
+
+        <section class="work-types-section">
+
+            <div class="section-heading">
+
+                <h2
+                    id="workTypesTitle"
+                    class="section-title"
+                >
+                    نوع العمل
+                </h2>
+
+                <p
+                    id="workTypesDescription"
+                    class="section-description"
+                >
+                    اختر خيارًا واحدًا.
+                </p>
+
+            </div>
+
+
+            <div
+                id="workTypeGrid"
+                class="work-type-grid"
+            >
+
+                <!-- =================================================
+                     STANDALONE BOOK
+                     ================================================= -->
+
+                <button
+                    id="workTypeStandalone"
+                    class="work-type-card"
+                    type="button"
+                    data-work-type="standalone"
+                    aria-pressed="false"
+                >
+
+                    <div class="work-type-icon">
+                        📕
+                    </div>
+
+                    <div class="work-type-content">
+
+                        <h3
+                            id="standaloneTitle"
+                            class="work-type-title"
+                        >
+                            كتاب مستقل
+                        </h3>
+
+                        <p
+                            id="standaloneDescription"
+                            class="work-type-description"
+                        >
+                            كتاب مستقل لا ينتمي إلى سلسلة.
+                        </p>
+
+                    </div>
+
+                    <div class="selection-indicator">
+                        <span></span>
+                    </div>
+
+                </button>
+
+
+                <!-- =================================================
+                     PART OF SERIES
+                     ================================================= -->
+
+                <button
+                    id="workTypeSeries"
+                    class="work-type-card"
+                    type="button"
+                    data-work-type="series"
+                    aria-pressed="false"
+                >
+
+                    <div class="work-type-icon">
+                        📘
+                    </div>
+
+                    <div class="work-type-content">
+
+                        <h3
+                            id="seriesTitle"
+                            class="work-type-title"
+                        >
+                            جزء من سلسلة
+                        </h3>
+
+                        <p
+                            id="seriesDescription"
+                            class="work-type-description"
+                        >
+                            هذا الكتاب ينتمي إلى سلسلة من الكتب.
+                        </p>
+
+                    </div>
+
+                    <div class="selection-indicator">
+                        <span></span>
+                    </div>
+
+                </button>
+
+
+                <!-- =================================================
+                     MULTI CHAPTER BOOK
+                     ================================================= -->
+
+                <button
+                    id="workTypeChapters"
+                    class="work-type-card"
+                    type="button"
+                    data-work-type="chapters"
+                    aria-pressed="false"
+                >
+
+                    <div class="work-type-icon">
+                        📖
+                    </div>
+
+                    <div class="work-type-content">
+
+                        <h3
+                            id="chaptersTitle"
+                            class="work-type-title"
+                        >
+                            كتاب بفصول متعددة
+                        </h3>
+
+                        <p
+                            id="chaptersDescription"
+                            class="work-type-description"
+                        >
+                            كتاب واحد مقسم إلى عدة فصول.
+                        </p>
+
+                    </div>
+
+                    <div class="selection-indicator">
+                        <span></span>
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SERIES PANEL
+             ===================================================== -->
+
+        <section
+            id="seriesPanel"
+            class="series-panel"
+            hidden
+        >
+
+            <div class="series-panel-header">
+
+                <div>
+
+                    <h2
+                        id="seriesPanelTitle"
+                        class="section-title"
+                    >
+                        اختر السلسلة
+                    </h2>
+
+                    <p
+                        id="seriesPanelDescription"
+                        class="section-description"
+                    >
+                        اختر سلسلة موجودة لإضافة هذا الكتاب إليها.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="createSeriesButton"
+                    class="create-series-button"
+                    type="button"
+                >
+                    <span aria-hidden="true">＋</span>
+
+                    <span id="createSeriesText">
+                        إنشاء سلسلة جديدة
+                    </span>
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="series-search">
+
+                <span
+                    class="search-icon"
+                    aria-hidden="true"
+                >
+                    🔎
+                </span>
+
+                <input
+                    id="seriesSearchInput"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="ابحث عن سلسلة..."
+                    aria-label="البحث عن سلسلة"
+                >
+
+                <button
+                    id="clearSeriesSearch"
+                    class="clear-search-button"
+                    type="button"
+                    aria-label="مسح البحث"
+                    hidden
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- SERIES LIST -->
+
+            <div
+                id="seriesList"
+                class="series-list"
+            ></div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="seriesEmptyState"
+                class="empty-state"
+                hidden
+            >
+
+                <div
+                    class="empty-icon"
+                    aria-hidden="true"
+                >
+                    📚
+                </div>
+
+                <h3
+                    id="seriesEmptyTitle"
+                    class="empty-title"
+                >
+                    لا توجد سلاسل
+                </h3>
+
+                <p
+                    id="seriesEmptyDescription"
+                    class="empty-description"
+                >
+                    لم يتم العثور على أي سلسلة مطابقة.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SELECTED SERIES
+             ===================================================== -->
+
+        <section
+            id="selectedSeriesPanel"
+            class="selected-series-panel"
+            hidden
+        >
+
+            <div class="selected-series-header">
+
+                <button
+                    id="backToSeriesList"
+                    class="back-small-button"
+                    type="button"
+                >
+                    <span aria-hidden="true">←</span>
+
+                    <span id="backToSeriesText">
+                        العودة إلى السلاسل
+                    </span>
+                </button>
+
+            </div>
+
+
+            <div class="selected-series-info">
+
+                <div
+                    id="selectedSeriesIcon"
+                    class="selected-series-icon"
+                >
+                    📚
+                </div>
+
+                <div class="selected-series-content">
+
+                    <h2
+                        id="selectedSeriesName"
+                        class="selected-series-name"
+                    >
+                        —
+                    </h2>
+
+                    <p
+                        id="selectedSeriesCount"
+                        class="selected-series-count"
+                    >
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="books-heading">
+
+                <h3
+                    id="booksTitle"
+                    class="books-title"
+                >
+                    كتب السلسلة
+                </h3>
+
+                <span
+                    id="booksOrderHint"
+                    class="books-order-hint"
+                >
+                    بالترتيب
+                </span>
+
+            </div>
+
+
+            <div
+                id="seriesBooksList"
+                class="series-books-list"
+            ></div>
+
+
+            <div
+                id="seriesBooksEmpty"
+                class="empty-state compact"
+                hidden
+            >
+
+                <div
+                    class="empty-icon"
+                    aria-hidden="true"
+                >
+                    📖
+                </div>
+
+                <h3
+                    id="booksEmptyTitle"
+                    class="empty-title"
+                >
+                    لا توجد كتب
+                </h3>
+
+                <p
+                    id="booksEmptyDescription"
+                    class="empty-description"
+                >
+                    لا توجد كتب مرتبطة بهذه السلسلة حاليًا.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SUMMARY
+             ===================================================== -->
+
+        <section
+            id="selectionSummary"
+            class="selection-summary"
+            hidden
+        >
+
+            <div class="summary-icon">
+                ✓
+            </div>
+
+            <div class="summary-content">
+
+                <span
+                    id="summaryLabel"
+                    class="summary-label"
+                >
+                    الاختيار الحالي
+                </span>
+
+                <strong
+                    id="summaryValue"
+                    class="summary-value"
+                >
+                    —
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             NAVIGATION
+             ===================================================== -->
+
+        <footer class="navigation-bar">
+
+            <button
+                id="previousButton"
+                class="navigation-button secondary"
+                type="button"
+            >
+
+                <span
+                    class="navigation-icon"
+                    aria-hidden="true"
+                >
+                    ←
+                </span>
+
+                <span id="previousText">
+                    السابق
+                </span>
+
+            </button>
+
+
+            <button
+                id="nextButton"
+                class="navigation-button primary"
+                type="button"
+                disabled
+            >
+
+                <span id="nextText">
+                    التالي
+                </span>
+
+                <span
+                    class="navigation-icon"
+                    aria-hidden="true"
+                >
+                    →
+                </span>
+
+            </button>
+
+        </footer>
+
+    </main>
+
+
+    <script src="series.js"></script>
+
+</body>
+
+</html>
