@@ -3112,3 +3112,193 @@ a:focus-visible,
 }
 /* Fix horizontal overflow from hidden language menu */
 html,body{overflow-x:hidden}
+
+/* ============================================================
+   MOBILE COMPACT — option cards must not hide what is below
+   Same unified colors/design; only sizes and spacing shrink.
+============================================================ */
+@media (max-width: 760px) {
+    .main-content {
+        padding: 24px 0 38px;
+    }
+
+    .hero-section {
+        margin-bottom: 26px;
+    }
+
+    .hero-badge {
+        padding: 5px 10px;
+    }
+
+    .hero-title {
+        margin: 14px 0 10px;
+    }
+
+    .hero-title-small {
+        margin-bottom: 2px;
+        font-size: 20px;
+    }
+
+    .hero-title-main {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 12.5px;
+        line-height: 1.75;
+    }
+
+    .hero-meta {
+        gap: 6px 14px;
+        margin-top: 13px;
+    }
+
+    .section-heading {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .section-eyebrow {
+        margin-bottom: 2px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+        white-space: nowrap;
+    }
+
+    .step-indicator {
+        align-self: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .step-number {
+        width: 30px;
+        height: 30px;
+    }
+
+    .step-line {
+        width: 12px;
+    }
+
+    .creation-grid {
+        gap: 12px;
+    }
+
+    .creation-card,
+    .creation-card:last-child {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .card-top {
+        min-height: 22px;
+    }
+
+    .recommended-badge,
+    .format-badge,
+    .draft-count-badge {
+        min-height: 22px;
+        padding: 0 8px;
+    }
+
+    /* The shared design paints the wrapper like a card; keep it
+       icon-sized here instead of a full-width bar. */
+    .creation-card .card-icon-wrapper {
+        align-self: flex-start;
+        width: fit-content;
+        margin: 12px 0 10px;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none;
+    }
+
+    .creation-card .card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px !important;
+        font-size: 20px;
+    }
+
+    .creation-card h3 {
+        margin-bottom: 5px;
+        font-size: 20px;
+    }
+
+    .creation-card p {
+        min-height: 0;
+        margin-bottom: 11px;
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    .card-features {
+        gap: 6px;
+        margin-bottom: 13px;
+    }
+
+    .card-features li {
+        gap: 7px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .feature-check {
+        width: 16px;
+        height: 16px;
+        flex-basis: 16px;
+    }
+
+    .card-action {
+        min-height: 42px;
+    }
+}
+
+/* ============================================================
+   MOBILE COMPACT 2 — all options nearly in one screen
+============================================================ */
+@media (max-width: 760px) {
+    .main-content { padding: 14px 0 24px; }
+    .hero-section { margin-bottom: 14px; }
+    .hero-badge { padding: 3px 9px; font-size: 10px; }
+    .hero-title { margin: 8px 0 6px; }
+    .hero-title-small { font-size: 15px; margin-bottom: 0; }
+    .hero-title-main { font-size: 27px; line-height: 1.25; }
+    .hero-description { font-size: 11.5px; line-height: 1.6; }
+    .hero-meta { margin-top: 8px; font-size: 10.5px; gap: 4px 12px; }
+    .section-heading { margin-bottom: 10px; }
+    .section-heading h2 { font-size: 18px; }
+    .section-eyebrow { font-size: 10px; }
+    .step-number { width: 26px; height: 26px; font-size: 11px; }
+    .creation-grid { gap: 9px; }
+    .creation-card, .creation-card:last-child {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        column-gap: 10px;
+        align-items: center;
+        padding: 11px 13px;
+        border-radius: 16px;
+    }
+    .card-top { grid-column: 1 / -1; min-height: 18px; margin-bottom: 7px; }
+    .card-number { font-size: 10px; }
+    .recommended-badge, .format-badge, .draft-count-badge { min-height: 18px; padding: 0 7px; font-size: 10px; }
+    .creation-card .card-icon-wrapper { margin: 0; grid-row: span 2; }
+    .creation-card .card-icon { width: 38px; height: 38px; border-radius: 11px !important; font-size: 17px; }
+    .creation-card h3 { margin: 0; font-size: 16.5px; line-height: 1.3; }
+    .creation-card p { margin: 1px 0 0; font-size: 11px; line-height: 1.5; }
+    .card-features {
+        grid-column: 1 / -1;
+        display: flex; flex-wrap: wrap; gap: 3px 12px;
+        margin: 8px 0 9px;
+    }
+    .card-features li { gap: 4px; font-size: 10px; line-height: 1.4; }
+    .feature-check { width: 13px; height: 13px; flex-basis: 13px; font-size: 8px; }
+    .card-action { grid-column: 1 / -1; min-height: 36px; font-size: 13px; border-radius: 11px; }
+}
+@media (max-width: 760px) {
+    .creation-card .card-features { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; }
+    .creation-card .card-features li { width: auto !important; }
+}
