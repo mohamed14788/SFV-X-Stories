@@ -13,13 +13,13 @@ const SERIES_CONFIG = {
 
     CURRENT_STEP: "series",
 
-    NEXT_STEP: "../cover/cover.html",
+    NEXT_STEP: "../details/details.html",
 
-    PREVIOUS_STEP: "../details/details.html",
+    PREVIOUS_STEP: "../country/country.html",
 
-    CREATE_SERIES_STEP: "create/create.html",
+    CREATE_SERIES_STEP: "../create/create.html",
 
-    PROGRESS: 40
+    PROGRESS: 57
 
 };
 
@@ -222,7 +222,7 @@ const UI_TRANSLATIONS = {
 
         back: "رجوع",
 
-        stepNumber: "5",
+        stepNumber: "4",
 
         stepTitle: "بنية العمل",
 
