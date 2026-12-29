@@ -3110,3 +3110,5 @@ a:focus-visible,
     }
 
 }
+/* Fix horizontal overflow from hidden language menu */
+html,body{overflow-x:hidden}

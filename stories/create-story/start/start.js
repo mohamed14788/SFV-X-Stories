@@ -18,8 +18,11 @@ const SFVX_START_CONFIG = {
         selectedOption:
             "sfvx_create_story_selected_option",
 
+        /* Interface language, shared with the rest of
+           the create-story flow. NOT the story language
+           ("sfvx_create_story_language"). */
         language:
-            "sfvx_create_story_language",
+            "sfvx_interface_language",
 
         drafts:
             "sfvx_story_drafts",
@@ -1204,8 +1207,11 @@ function loadStoredState() {
 
         } else {
 
+            /* Default Arabic, like every other
+               create-story page; the user can switch
+               from the language menu. */
             state.currentLanguage =
-                detectInitialLanguage();
+                "ar";
 
         }
 
@@ -1441,6 +1447,11 @@ function applyLanguage(
     );
 
 
+    /* Persist only a user-initiated switch, so merely
+       opening this page never overwrites a stored
+       interface language it does not support. */
+    if (showNotification) {
+
     try {
 
         localStorage.setItem(
@@ -1454,6 +1465,8 @@ function applyLanguage(
             "Could not save language preference.",
             error
         );
+
+    }
 
     }
 
