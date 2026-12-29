@@ -130,10 +130,12 @@ const UI_TRANSLATIONS = {
         start: "البداية",
         language: "اللغة",
         country: "الجمهور",
+        organization: "التنظيم",
         details: "التفاصيل",
-        series: "السلسلة",
+        cover: "الغلاف",
+        writing: "الكتابة",
 
-        step04: "STEP 04",
+        step04: "STEP 05",
 
         basicInformation: "المعلومات الأساسية",
 
@@ -286,10 +288,12 @@ const UI_TRANSLATIONS = {
         start: "Start",
         language: "Language",
         country: "Audience",
+        organization: "Organization",
         details: "Details",
-        series: "Series",
+        cover: "Cover",
+        writing: "Writing",
 
-        step04: "STEP 04",
+        step04: "STEP 05",
 
         basicInformation: "Basic Information",
 
@@ -441,7 +445,7 @@ const UI_TRANSLATIONS = {
         details: "Details",
         series: "Serie",
 
-        step04: "SCHRITT 04",
+        step04: "SCHRITT 05",
 
         basicInformation: "Grundinformationen",
 
@@ -550,7 +554,7 @@ const UI_TRANSLATIONS = {
         details: "Détails",
         series: "Série",
 
-        step04: "ÉTAPE 04",
+        step04: "ÉTAPE 05",
 
         basicInformation: "Informations principales",
 
@@ -652,7 +656,7 @@ const UI_TRANSLATIONS = {
         details: "Detalles",
         series: "Serie",
 
-        step04: "PASO 04",
+        step04: "PASO 05",
 
         basicInformation: "Información básica",
 
@@ -754,7 +758,7 @@ const UI_TRANSLATIONS = {
         details: "Dettagli",
         series: "Serie",
 
-        step04: "PASSO 04",
+        step04: "PASSO 05",
 
         basicInformation: "Informazioni di base",
 
@@ -856,7 +860,7 @@ const UI_TRANSLATIONS = {
         details: "Detalhes",
         series: "Série",
 
-        step04: "ETAPA 04",
+        step04: "ETAPA 05",
 
         basicInformation: "Informações básicas",
 
@@ -958,7 +962,7 @@ const UI_TRANSLATIONS = {
         details: "Detaylar",
         series: "Seri",
 
-        step04: "ADIM 04",
+        step04: "ADIM 05",
 
         basicInformation: "Temel Bilgiler",
 
@@ -1060,7 +1064,7 @@ const UI_TRANSLATIONS = {
         details: "Детали",
         series: "Серия",
 
-        step04: "ШАГ 04",
+        step04: "ШАГ 05",
 
         basicInformation: "Основная информация",
 
@@ -1264,7 +1268,7 @@ const UI_TRANSLATIONS = {
         details: "詳細",
         series: "シリーズ",
 
-        step04: "STEP 04",
+        step04: "STEP 05",
 
         basicInformation: "基本情報",
 
@@ -1468,7 +1472,7 @@ const UI_TRANSLATIONS = {
         details: "विवरण",
         series: "श्रृंखला",
 
-        step04: "चरण 04",
+        step04: "चरण 05",
 
         basicInformation: "मूल जानकारी",
 
@@ -3366,14 +3370,14 @@ if (
 
             /*
                Next module:
-               series
+               cover (optional)
             */
 
             setTimeout(
                 () => {
 
                     window.location.href =
-                        "../series/series.html";
+                        "../cover/cover.html";
 
                 },
                 350
@@ -3398,7 +3402,7 @@ if (
         () => {
 
             window.location.href =
-                "../country/country.html";
+                "../series/series.html";
 
         }
     );
