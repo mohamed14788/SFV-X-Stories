@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>محرر الكتابة | SFV-X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05060b;color:#eef2ff;font-family:system-ui,Tahoma,Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(10,14,24,.92);border-bottom:1px solid rgba(0,245,255,.18)}
+.logo{color:#00f5ff;font-weight:800;border:1px solid rgba(0,245,255,.4);border-radius:12px;padding:6px 10px}
+#title{flex:1;background:transparent;border:0;color:#fff;font-size:17px;font-weight:700;outline:none;min-width:0}
+#saveState{font-size:12px;color:#8be9ff;white-space:nowrap}
+button{background:#101827;color:#eef2ff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer}
+button:active,button.on{background:rgba(0,245,255,.18);border-color:#00f5ff;color:#00f5ff}
+.publish{background:linear-gradient(135deg,#00d4ff,#7c3aed);border:0;font-weight:800;color:#fff}
+main{flex:1;overflow:auto;padding:18px 12px 30px;background:radial-gradient(600px 300px at 80% 0,rgba(0,245,255,.12),transparent),#05060b}
+.page{max-width:760px;margin:auto;background:#0b101c;border:1px solid rgba(255,255,255,.1);border-radius:18px;min-height:70dvh;padding:28px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#chapterTitle{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:24px;font-weight:800;padding:6px 0 14px;outline:none}
+#editor{outline:none;font-size:18px;line-height:2;padding-top:16px;min-height:55dvh}
+#editor:empty:before{content:"ابدأ الكتابة هنا...";color:#64748b}
+#editor img{max-width:100%;border-radius:12px}
+#editor table{border-collapse:collapse;width:100%}#editor td{border:1px solid #334155;padding:8px}
+blockquote{border-right:3px solid #00f5ff;margin:12px 0;padding:4px 14px;color:#cbd5e1;background:rgba(0,245,255,.06)}
+hr{border:0;border-top:1px solid rgba(0,245,255,.35);margin:22px 60px}
+footer{background:rgba(10,14,24,.96);border-top:1px solid rgba(0,245,255,.18)}
+.quick{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.quick button{min-width:42px;white-space:nowrap;flex:0 0 auto}
+.panel input[type=color]{width:46px;height:36px;padding:3px;vertical-align:middle}
+@media(max-width:520px){header{gap:6px;padding:8px 10px}header button{padding:7px 8px;font-size:14px}#saveState{font-size:11px}}
+.tabs{display:flex;gap:4px;padding:0 8px}
+.tabs button{flex:1;border-radius:10px 10px 0 0;border-bottom:0;font-size:13px;padding:9px 2px}
+.panel{display:none;padding:10px;gap:6px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);max-height:38dvh;overflow:auto}
+.panel.open{display:flex}
+.panel select,.panel input[type=color]{background:#101827;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px}
+.status{display:flex;justify-content:space-between;padding:6px 14px;font-size:12px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.07)}
+#chapters{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:5}
+#chapters.open{display:block}
+.drawer{width:min(320px,85vw);height:100%;background:#0b101c;padding:16px;overflow:auto}
+.ch{width:100%;text-align:right;margin:6px 0}
+#toast{position:fixed;bottom:120px;right:50%;transform:translateX(50%);background:#0f2233;border:1px solid #00f5ff;color:#dff9ff;padding:10px 16px;border-radius:12px;display:none;z-index:9}
+body.focus footer{display:none}
+#focusRestore{position:fixed;bottom:22px;inset-inline-start:16px;z-index:10;display:none;background:rgba(15,34,51,.92);border:1px solid #00f5ff;color:#dff9ff;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+body.focus #focusRestore{display:block}
+@media(min-width:800px){.page{padding:44px 56px}}
+</style></head><body>
+<header><span class="logo">SFV</span><input id="title" placeholder="اسم القصة"><span id="saveState">جاهز</span><button onclick="toggleChapters()">الفصول</button><button onclick="preview()">معاينة</button><button class="publish" onclick="publish()">نشر</button></header>
+<main><div class="page"><input id="chapterTitle" placeholder="عنوان الفصل"><div id="editor" contenteditable="true"></div></div></main>
+<div id="chapters"><div class="drawer"><h3>فصول القصة</h3><div id="chapterList"></div><button class="ch" onclick="newChapter()">+ فصل جديد</button><button class="ch" onclick="toggleChapters()">إغلاق</button></div></div>
+<div id="toast"></div>
+<button id="focusRestore" onclick="focusMode()" aria-label="إظهار شريط الأدوات">إظهار الأدوات</button>
+<footer>
+<div class="quick">
+<button onclick="cmd('bold')"><b>B</b></button><button onclick="cmd('italic')"><i>I</i></button><button onclick="cmd('underline')"><u>U</u></button><button onclick="cmd('strikeThrough')"><s>S</s></button>
+<button onclick="cmd('insertUnorderedList')" aria-label="قائمة نقطية">☰•</button><button onclick="cmd('insertOrderedList')" aria-label="قائمة مرقمة">قائمة مرقمة</button>
+<button onclick="cmd('justifyRight')">يمين</button><button onclick="cmd('justifyCenter')">وسط</button><button onclick="cmd('justifyLeft')">يسار</button><button onclick="cmd('justifyFull')">ضبط</button>
+<button onclick="cmd('undo')">↩</button><button onclick="cmd('redo')">↪</button>
+</div>
+<div class="tabs">
+<button data-tab="home" class="on" onclick="tab('home',this)">الصفحة الرئيسية</button>
+<button data-tab="insert" onclick="tab('insert',this)">إدراج</button>
+<button data-tab="layout" onclick="tab('layout',this)">تخطيط</button>
+<button data-tab="review" onclick="tab('review',this)">مراجعة</button>
+</div>
+<div class="panel open" id="panel-home">
+<select onchange="cmd('fontName',this.value)"><option value="Tahoma">الخط الافتراضي</option><option>Arial</option><option>Georgia</option><option value="'Times New Roman'">Times</option></select>
+<select onchange="fontSize(this.value)"><option value="">حجم الخط</option><option value="14">أربعة عشر</option><option value="16">ستة عشر</option><option value="18">ثمانية عشر</option><option value="20">عشرون</option><option value="24">أربعة وعشرون</option><option value="32">اثنان وثلاثون</option></select>
+<label>لون الخط <input type="color" value="#00f5ff" onchange="cmd('foreColor',this.value)"></label>
+<label>تمييز <input type="color" value="#7c3aed" onchange="cmd('hiliteColor',this.value)"></label>
+<button onclick="block('h2')">عنوان كبير</button><button onclick="block('h3')">عنوان فرعي</button><button onclick="block('p')">فقرة عادية</button>
+<button onclick="block('blockquote')">اقتباس</button><button onclick="cmd('removeFormat')">مسح التنسيق</button>
+<button onclick="cmd('subscript')">أسفل</button><button onclick="cmd('superscript')">أعلى</button>
+</div>
+<div class="panel" id="panel-insert">
+<button onclick="document.getElementById('imgFile').click()">صورة</button><input type="file" id="imgFile" accept="image/*" hidden onchange="insertImage(this)">
+<button onclick="insertTable()">جدول</button><button onclick="insertHTML('<hr><p><br></p>')">فاصل مشهد</button>
+<button onclick="addLink()">رابط</button><button onclick="authorNote()">ملاحظة الكاتب</button>
+<button onclick="insertHTML('<p style=&quot;text-align:center&quot;>✦ ✦ ✦</p>')">زخرفة فصل</button>
+</div>
+<div class="panel" id="panel-layout">
+<button onclick="lineHeight('1.6')">تباعد ضيق</button><button onclick="lineHeight('2')">تباعد مريح</button><button onclick="lineHeight('2.4')">تباعد واسع</button>
+<button onclick="pageWidth('760px')">صفحة عادية</button><button onclick="pageWidth('560px')">صفحة ضيقة للقراءة</button><button onclick="pageWidth('980px')">صفحة واسعة</button>
+<button onclick="toggleDir()">اتجاه النص عربي / إنجليزي</button>
+</div>
+<div class="panel" id="panel-review">
+<button onclick="findText()">بحث واستبدال</button><button onclick="readAloud()">قراءة بصوت مرتفع</button>
+<button onclick="wordCount(true)">عدد الكلمات</button><button onclick="exportText()">تنزيل نسخة</button>
+<button onclick="focusMode()">وضع التركيز</button>
+</div>
+<div class="status"><span id="words">عدد الكلمات: صفر</span><span id="reading">وقت القراءة: أقل من دقيقة</span></div>
+</footer>
+<script>
+const $=id=>document.getElementById(id), ed=$('editor');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function readJSON(k,f){ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v??f; }catch(e){ return f; } }
+let chapters=readJSON('sfvx_editor_chapters',null);
+if(!Array.isArray(chapters)||!chapters.length) chapters=[{title:'الفصل الأول',html:''}];
+chapters=chapters.map(c=>({title:String(c?.title??''),html:String(c?.html??'')}));
+let settings=readJSON('sfvx_editor_settings',{});
+if(!settings||typeof settings!=='object') settings={};
+let cur=Math.min(Math.max(0,settings.cur|0),chapters.length-1);
+$('title').value=localStorage.getItem('sfvx_editor_title')||'';
+function saveSettings(){ settings.cur=cur; try{ localStorage.setItem('sfvx_editor_settings',JSON.stringify(settings)); }catch(e){} }
+function applySettings(){
+  if(settings.lineHeight) ed.style.lineHeight=settings.lineHeight;
+  if(settings.pageWidth) document.querySelector('.page').style.maxWidth=settings.pageWidth;
+  if(settings.dir){ ed.dir=settings.dir; ed.style.textAlign=settings.dir==='rtl'?'right':'left'; }
+}
+function load(){ $('chapterTitle').value=chapters[cur].title; ed.innerHTML=chapters[cur].html; count(); renderChapters(); $('saveState').textContent='جاهز'; }
+function save(){
+  chapters[cur]={title:$('chapterTitle').value,html:ed.innerHTML};
+  try{
+    localStorage.setItem('sfvx_editor_chapters',JSON.stringify(chapters));
+    localStorage.setItem('sfvx_editor_title',$('title').value);
+  }catch(e){ $('saveState').textContent='تعذّر الحفظ — المساحة ممتلئة غالبًا'; return false; }
+  saveSettings();
+  $('saveState').textContent='تم الحفظ ✓';
+  return true;
+}
+let t=null;
+function autosave(){ $('saveState').textContent='جاري الحفظ...'; clearTimeout(t); t=setTimeout(()=>{t=null;save();},700); count(); }
+function flushSave(){ if(t){ clearTimeout(t); t=null; save(); } }
+ed.addEventListener('input',autosave); $('chapterTitle').addEventListener('input',autosave); $('title').addEventListener('input',autosave);
+window.addEventListener('beforeunload',flushSave);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushSave(); });
+/* Keep the editor selection when tapping toolbar buttons / using selects and colour pickers. */
+let savedRange=null;
+document.addEventListener('selectionchange',()=>{ const s=getSelection(); if(s.rangeCount&&ed.contains(s.anchorNode)) savedRange=s.getRangeAt(0).cloneRange(); });
+document.addEventListener('mousedown',e=>{ if(e.target.closest&&e.target.closest('button')) e.preventDefault(); });
+function restoreSelection(){ ed.focus(); if(savedRange){ const s=getSelection(); s.removeAllRanges(); s.addRange(savedRange); } }
+function cmd(c,v=null){ restoreSelection(); document.execCommand(c,false,v); autosave(); }
+function block(b){ cmd('formatBlock',b); }
+function fontSize(px){ if(!px)return; restoreSelection(); document.execCommand('fontSize',false,'7'); ed.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=px+'px'}); autosave(); }
+function insertHTML(h){ cmd('insertHTML',h); }
+function insertImage(i){ const f=i.files[0]; i.value=''; if(!f)return; const r=new FileReader(); r.onload=()=>insertHTML('<img src="'+r.result+'"><p><br></p>'); r.readAsDataURL(f); }
+function insertTable(){ insertHTML('<table><tr><td> </td><td> </td></tr><tr><td> </td><td> </td></tr></table><p><br></p>'); }
+function addLink(){ const u=prompt('حط الرابط'); if(u) cmd('createLink',u); }
+function authorNote(){ insertHTML('<blockquote><b>ملاحظة الكاتب:</b> اكتب ملاحظتك هنا</blockquote><p><br></p>'); }
+function lineHeight(v){ ed.style.lineHeight=v; settings.lineHeight=v; saveSettings(); }
+function pageWidth(v){ document.querySelector('.page').style.maxWidth=v; settings.pageWidth=v; saveSettings(); }
+function toggleDir(){ const d=(ed.dir||'rtl')==='ltr'?'rtl':'ltr'; ed.dir=d; ed.style.textAlign=d==='rtl'?'right':'left'; settings.dir=d; saveSettings(); }
+function tab(name,btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open')); $('panel-'+name).classList.add('open'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); }
+/* Numbers written out as Arabic words, never digits. */
+const ONES=['','واحدة','اثنتان','ثلاث','أربع','خمس','ست','سبع','ثماني','تسع'];
+const MASC=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'];
+const TEENS={11:'إحدى عشرة',12:'اثنتا عشرة',13:'ثلاث عشرة',14:'أربع عشرة',15:'خمس عشرة',16:'ست عشرة',17:'سبع عشرة',18:'ثماني عشرة',19:'تسع عشرة'};
+const TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+const HUND=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+function arNum(n){
+  n=Math.floor(Math.abs(n));
+  if(n===0) return 'صفر';
+  if(n>=1000000) return scale(n,1000000,'مليون','مليونان','ملايين');
+  if(n>=1000) return scale(n,1000,'ألف','ألفان','آلاف');
+  if(n>=100){ const h=Math.floor(n/100),r=n%100; return HUND[h]+(r?' و'+arNum(r):''); }
+  if(n>=20){ const u=n%10; return (u?ONES[u]+' و':'')+TENS[Math.floor(n/10)]; }
+  if(n===10) return 'عشر';
+  if(n>10) return TEENS[n];
+  return ONES[n];
+}
+function scale(n,div,one,two,plural){
+  const q=Math.floor(n/div),r=n%div;
+  const head=q===1?one:q===2?two:q<=10?MASC[q]+' '+plural:arNum(q)+' '+one;
+  return head+(r?' و'+arNum(r):'');
+}
+const wordsAr=n=>n===0?'صفر':n===1?'كلمة واحدة':n===2?'كلمتان':arNum(n)+' '+(n>=3&&n<=10?'كلمات':'كلمة');
+const minutesAr=m=>m===1?'دقيقة واحدة':m===2?'دقيقتان':arNum(m)+' '+(m>=3&&m<=10?'دقائق':'دقيقة');
+function count(){ const n=(ed.innerText.trim().match(/\S+/g)||[]).length; $('words').textContent='عدد الكلمات: '+wordsAr(n); const m=Math.max(1,Math.round(n/180)); $('reading').textContent='وقت القراءة: '+(n<90?'أقل من دقيقة':minutesAr(m)+' تقريبًا'); return n; }
+function wordCount(show){ const n=count(); if(show) toast('عدد كلمات الفصل: '+wordsAr(n)); }
+let toastTimer=null;
+function toast(m){ const x=$('toast'); x.textContent=m; x.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>x.style.display='none',2600); }
+function toggleChapters(){ save(); renderChapters(); $('chapters').classList.toggle('open'); }
+function renderChapters(){ $('chapterList').innerHTML=chapters.map((c,i)=>'<button class="ch" onclick="openChapter('+i+')">'+esc(c.title||'فصل بدون عنوان')+(i===cur?' ✓':'')+'</button>').join(''); }
+function openChapter(i){ save(); cur=i; load(); $('chapters').classList.remove('open'); saveSettings(); }
+const ORDINALS=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+function newChapter(){ save(); chapters.push({title:ORDINALS[chapters.length]?'الفصل '+ORDINALS[chapters.length]:'فصل جديد',html:''}); cur=chapters.length-1; load(); save(); $('chapters').classList.remove('open'); }
+function preview(){ save(); const w=window.open('','_blank'); if(!w){ toast('المتصفح منع نافذة المعاينة، اسمح بالنوافذ المنبثقة وحاول تاني'); return; } w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc($('title').value||'قصتي')+'</title></head><body style="background:#05060b;color:#eef2ff;font-family:Tahoma;max-width:700px;margin:auto;padding:30px;line-height:2"><h1>'+esc($('title').value||'قصتي')+'</h1><h2>'+esc($('chapterTitle').value)+'</h2>'+ed.innerHTML+'</body></html>'); w.document.close(); }
+function publish(){ if(save()) toast('تم حفظ الفصل كمسودة جاهزة للنشر'); else toast('تعذّر حفظ المسودة، جرّب تخفف الصور'); }
+function findText(){
+  const a=prompt('ابحث عن'); if(!a)return;
+  const b=prompt('استبدل بـ'); if(b===null)return;
+  const walker=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT), nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  let replaced=0;
+  nodes.forEach(node=>{ if(node.nodeValue.includes(a)){ replaced+=node.nodeValue.split(a).length-1; node.nodeValue=node.nodeValue.split(a).join(b); } });
+  if(!replaced){ toast('مش لاقي النص ده في الفصل'); return; }
+  autosave(); toast('تم الاستبدال في كل المواضع');
+}
+function readAloud(){ const text=ed.innerText.trim(); if(!text){ toast('الفصل فاضي، اكتب حاجة الأول'); return; } speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ar-EG'; speechSynthesis.speak(u); }
+function exportText(){ const blob=new Blob([$('title').value+'\n'+$('chapterTitle').value+'\n\n'+ed.innerText],{type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='chapter.txt'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+function focusMode(){
+  const on=document.body.classList.toggle('focus');
+  toast(on?'وضع التركيز شغال، دوس «إظهار الأدوات» للإرجاع':'رجع شريط الأدوات');
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('focus')) focusMode(); });
+applySettings();
+load();
+</script></body></html>
