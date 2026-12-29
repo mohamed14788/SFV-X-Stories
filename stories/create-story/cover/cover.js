@@ -183,6 +183,7 @@ const TRANSLATIONS = {
         remove: "إزالة",
         previous: "السابق",
         continue: "متابعة",
+        skip: "تخطي الغلاف الآن",
 
         uploadEyebrow: "UPLOAD",
         uploadScreenTitle: "ارفع غلافك",
@@ -291,6 +292,7 @@ const TRANSLATIONS = {
         remove: "Remove",
         previous: "Previous",
         continue: "Continue",
+        skip: "Skip cover for now",
 
         uploadEyebrow: "UPLOAD",
         uploadScreenTitle: "Upload Your Cover",
@@ -4666,10 +4668,10 @@ const COVER_CONFIG = {
     CURRENT_STEP: "cover",
 
     NEXT_STEP:
-        "../editor/editor.html",
+        "../../editor/editor.html",
 
     PREVIOUS_STEP:
-        "../series/series.html"
+        "../details/details.html"
 
 };
 
@@ -4696,6 +4698,16 @@ function goNext() {
         return;
     }
 
+
+    saveState();
+
+    window.location.href =
+        COVER_CONFIG.NEXT_STEP;
+}
+
+
+/* الغلاف اختياري: التخطي يروح للمحرر مباشرة بدون غلاف */
+function goSkip() {
 
     saveState();
 
@@ -4917,6 +4929,11 @@ function handleDocumentClick(event) {
 
         case "continue":
             goNext();
+            break;
+
+
+        case "skip":
+            goSkip();
             break;
 
     }
