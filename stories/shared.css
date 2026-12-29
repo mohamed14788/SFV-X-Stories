@@ -1,0 +1,357 @@
+/* ============================================================
+   SFV-X Stories — نظام تصميم موحّد لكل الصفحات
+   نفس الألوان والإطار والشكل في كل صفحة، والمحتوى الداخلي
+   فقط هو المختلف. يُربط آخر ملف تنسيق في كل صفحة.
+   ============================================================ */
+
+:root{
+  --sfv-bg:#05060b;
+  --sfv-bg2:#080a12;
+  --sfv-surface:rgba(15,18,29,.88);
+  --sfv-surface-2:rgba(255,255,255,.035);
+  --sfv-border:rgba(255,255,255,.09);
+  --sfv-border-active:rgba(0,245,255,.55);
+  --sfv-text:#f5f7ff;
+  --sfv-muted:#aeb5c6;
+  --sfv-faint:#6f778a;
+  --sfv-cyan:#00f5ff;
+  --sfv-purple:#8b5cf6;
+  --sfv-grad:linear-gradient(90deg,#00f5ff,#4d7cff 55%,#8b5cf6);
+  --sfv-grad-soft:linear-gradient(135deg,rgba(0,245,255,.16),rgba(139,92,246,.16));
+  --sfv-radius:20px;
+  --sfv-radius-sm:14px;
+  --sfv-shadow:0 25px 80px rgba(0,0,0,.45);
+
+  /* توحيد أسماء المتغيرات القديمة في كل الصفحات */
+  --background:var(--sfv-bg); --background-secondary:var(--sfv-bg2);
+  --bg:var(--sfv-bg); --bg2:var(--sfv-bg2);
+  --bg-primary:var(--sfv-bg); --bg-secondary:var(--sfv-bg2); --bg-main:var(--sfv-bg);
+  --surface:var(--sfv-surface); --surface-light:var(--sfv-surface-2);
+  --surface-hover:rgba(255,255,255,.055);
+  --card:var(--sfv-surface); --card2:rgba(17,24,40,.94);
+  --bg-card:var(--sfv-surface); --bg-card-hover:rgba(17,24,40,.94);
+  --border:var(--sfv-border); --border2:rgba(255,255,255,.14);
+  --border-strong:rgba(255,255,255,.14); --border-hover:rgba(255,255,255,.16);
+  --border-active:var(--sfv-border-active);
+  --text:var(--sfv-text); --text-primary:var(--sfv-text);
+  --text-secondary:var(--sfv-muted); --text-muted:var(--sfv-faint);
+  --muted:var(--sfv-muted); --faint:var(--sfv-faint);
+  --cyan:var(--sfv-cyan); --cyan-soft:rgba(0,245,255,.12);
+  --purple:var(--sfv-purple); --blue:#4d7cff;
+  --neon-cyan:var(--sfv-cyan); --neon-blue:var(--sfv-cyan);
+  --neon-purple:var(--sfv-purple); --neon-purple-soft:rgba(139,92,246,.14);
+  --neon-blue-soft:rgba(0,245,255,.12);
+  --radius-small:var(--sfv-radius-sm); --radius-medium:16px; --radius-large:var(--sfv-radius);
+  --shadow:var(--sfv-shadow);
+}
+
+/* ---------- الخلفية والخط واحد في كل الصفحات ---------- */
+html{background:var(--sfv-bg)}
+body{
+  background:
+    radial-gradient(800px 420px at 85% -10%,rgba(139,92,246,.18),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(0,245,255,.13),transparent 60%),
+    linear-gradient(180deg,var(--sfv-bg2),var(--sfv-bg)) !important;
+  color:var(--sfv-text);
+  font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif !important;
+}
+.background{
+  background:
+    radial-gradient(800px 420px at 85% -10%,rgba(139,92,246,.18),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(0,245,255,.13),transparent 60%),
+    linear-gradient(180deg,var(--sfv-bg2),var(--sfv-bg)) !important;
+}
+
+/* خط علوي متدرج واحد يعلو كل صفحة */
+body::before{
+  content:"";position:fixed;top:0;right:0;left:0;height:3px;z-index:999;
+  background:var(--sfv-grad);pointer-events:none;
+}
+
+/* ---------- الشريط العلوي واحد ---------- */
+.topbar,.top-header,.top-bar,body>header{
+  background:rgba(8,10,18,.82) !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--sfv-border) !important;
+  box-shadow:none !important;
+}
+/* صفحتا الغلاف وإنشاء السلسلة: رأس الصفحة يأخذ نفس إطار الشريط */
+.page-header{
+  background:rgba(8,10,18,.55);
+  border:1px solid var(--sfv-border);
+  border-radius:var(--sfv-radius);
+  padding:20px 18px !important;
+  margin-bottom:18px;
+}
+
+/* ---------- العلامة واحدة ---------- */
+.brand-mark,.brand-logo,.logo{
+  background:linear-gradient(135deg,var(--sfv-cyan),var(--sfv-purple)) !important;
+  color:#04060c !important;
+  border:0 !important;
+  border-radius:13px !important;
+  box-shadow:0 0 24px rgba(0,245,255,.30) !important;
+  font-weight:800;
+}
+.brand-mark *,.brand-logo *{color:#04060c !important}
+.brand-text strong,.brand-name,.brand-mini,.brand-area,.brand-section{
+  color:var(--sfv-text) !important;letter-spacing:1px;
+}
+
+/* ---------- العناوين والعناوين الفرعية ---------- */
+h1,h2,h3{color:var(--sfv-text)}
+.eyebrow,.step-label,.section-eyebrow{
+  color:var(--sfv-cyan) !important;letter-spacing:2px;font-weight:700;
+}
+.hero h1 .grad{
+  background:var(--sfv-grad) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent;color:transparent !important;
+}
+
+/* ---------- مؤشر الخطوات واحد ---------- */
+.step-number,.step-indicator .step.active,.step.active.current{
+  background:var(--sfv-grad) !important;color:#04060c !important;
+  border-color:transparent !important;
+  box-shadow:0 0 18px rgba(0,245,255,.35) !important;
+}
+.step-line.active,.progress-fill,.progress-bar,.progress-track .progress-fill{
+  background:var(--sfv-grad) !important;
+}
+.progress-track{background:rgba(255,255,255,.08) !important;border-radius:99px}
+
+/* ---------- البطاقات واحدة ---------- */
+.card,.creation-card,.language-card,.work-type-card,.choice-card,
+.details-card,.form-card,.story-context-card,.story-language-card,
+.target-option,.age-option,.language-option,.series-panel,
+.selected-series-panel,.prompt-panel,.page{
+  background:var(--sfv-surface) !important;
+  border:1px solid var(--sfv-border) !important;
+  border-radius:var(--sfv-radius) !important;
+  box-shadow:var(--sfv-shadow);
+}
+.card:hover,.creation-card:hover,.language-card:hover,.work-type-card:hover,
+.choice-card:hover,.target-option:hover,.language-option:hover{
+  border-color:var(--sfv-border-active) !important;
+}
+.language-option.active,.target-option.selected,.work-type-card.selected,
+.choice-card.selected,.creation-card.featured-card{
+  border-color:var(--sfv-border-active) !important;
+  background:var(--sfv-grad-soft) !important;
+  box-shadow:0 0 0 1px var(--sfv-border-active),0 18px 50px rgba(0,0,0,.4) !important;
+}
+.card-icon,.choice-icon,.target-option-icon,.card-icon-wrapper{
+  background:var(--sfv-grad-soft) !important;
+  border:1px solid var(--sfv-border) !important;
+  border-radius:var(--sfv-radius-sm) !important;
+  color:var(--sfv-cyan) !important;
+}
+
+/* ---------- الأزرار واحدة ---------- */
+.btn-primary,.primary-button,.primary-action,.continue-button,
+.navigation-button.primary,.modal-button.primary,.publish,
+.create-series-button,.upload-cover-button,nav.main a.cta,.cta{
+  background:var(--sfv-grad) !important;
+  color:#04060c !important;
+  border:0 !important;
+  border-radius:16px !important;
+  font-weight:800 !important;
+  box-shadow:0 10px 34px rgba(0,245,255,.28) !important;
+}
+.continue-button.disabled,.continue-button:disabled{
+  background:rgba(255,255,255,.08) !important;color:var(--sfv-faint) !important;
+  box-shadow:none !important;
+}
+.btn-ghost,.secondary-button,.navigation-button.secondary,.previous-button,
+.back-button,.back-small-button,.skip-top-button,.modal-button.ghost,
+.language-button,.interface-language-button,.header-icon-button,
+.icon-button,.tool-icon-button{
+  background:var(--sfv-surface-2) !important;
+  color:var(--sfv-text) !important;
+  border:1px solid var(--sfv-border) !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+}
+
+/* ---------- الحقول واحدة ---------- */
+input[type="text"],input[type="search"],textarea,select{
+  background:rgba(5,6,11,.55) !important;
+  border:1px solid var(--sfv-border) !important;
+  border-radius:var(--sfv-radius-sm) !important;
+  color:var(--sfv-text) !important;
+  font-family:inherit;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--sfv-border-active) !important;outline:none;
+  box-shadow:0 0 0 3px rgba(0,245,255,.14);
+}
+::placeholder{color:var(--sfv-faint)}
+
+/* ---------- المحرر: نفس الهوية، تخطيط وورد كما هو ---------- */
+header .logo{padding:6px 12px}
+footer{background:rgba(8,10,18,.96) !important;border-top:1px solid var(--sfv-border) !important}
+.quick button,.tabs button,.panel button,.panel select{
+  background:var(--sfv-surface-2);border:1px solid var(--sfv-border);
+  border-radius:12px;color:var(--sfv-text);
+}
+button.on,.tabs button.on{
+  background:rgba(0,245,255,.16) !important;border-color:var(--sfv-cyan) !important;
+  color:var(--sfv-cyan) !important;
+}
+#saveState{color:var(--sfv-cyan) !important}
+.drawer{background:#0b101c;border-inline-end:1px solid var(--sfv-border)}
+
+/* ---------- شاشات التحميل بنفس الألوان ---------- */
+.page-loader,.loading-overlay{background:rgba(5,6,11,.92) !important}
+.loader-logo{color:var(--sfv-cyan) !important}
+.loader-line,.loader-spinner{border-top-color:var(--sfv-cyan) !important}
+
+.progress-step.active .progress-dot,.progress-step.completed .progress-dot{
+  background:var(--sfv-grad) !important;color:#04060c !important;border-color:transparent !important;
+}
+
+/* ============================================================
+   شريط الخطوات الموحّد — نفس شريط صفحة التفاصيل المرقّم
+   في كل صفحات الإنشاء: نفس الشكل والألوان والحجم والمكان،
+   الخطوة الحالية مميزة، واللي خلصت معلّمة.
+   ============================================================ */
+.sfv-steps{
+  position:relative;display:flex;justify-content:space-between;align-items:flex-start;
+  width:min(680px,calc(100% - 28px));margin:14px auto 4px;padding:0 2px;
+  direction:rtl;font-family:inherit;
+}
+.sfv-steps::before{
+  content:"";position:absolute;top:17px;right:24px;left:24px;height:3px;
+  background:rgba(255,255,255,.10);border-radius:99px;
+}
+.sfv-steps::after{
+  content:"";position:absolute;top:17px;right:24px;height:3px;border-radius:99px;
+  width:calc((100% - 48px) * var(--sfv-progress,0));
+  background:var(--sfv-grad);box-shadow:0 0 15px rgba(0,245,255,.35);
+}
+.sfv-step{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;
+  flex:1;color:var(--sfv-faint);font-size:10px;font-weight:700;white-space:nowrap;
+}
+.sfv-step .sfv-step-num{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+  background:var(--sfv-bg2);border:1px solid var(--sfv-border);
+  font-size:10px;font-weight:800;color:var(--sfv-faint);
+}
+.sfv-step.completed{color:var(--sfv-cyan)}
+.sfv-step.completed .sfv-step-num{
+  border-color:var(--sfv-cyan);background:rgba(0,245,255,.12);color:var(--sfv-cyan);
+  box-shadow:0 0 15px rgba(0,245,255,.15);
+}
+.sfv-step.active{color:var(--sfv-text)}
+.sfv-step.active .sfv-step-num{
+  background:var(--sfv-grad);border-color:transparent;color:#04060c;
+  box-shadow:0 0 20px rgba(0,245,255,.40);transform:scale(1.12);
+}
+/* إخفاء مؤشرات الخطوات القديمة المختلفة الشكل */
+.step-indicator,.progress-wrapper,.step-info{display:none !important}
+.language-container .page-header .eyebrow{display:none !important}
+
+/* ============================================================
+   تصغير الكروت الضخمة على الموبايل — اللي تحت يبان
+   ============================================================ */
+@media (max-width:640px){
+  /* اللغة: كروت أقصر، لغات أكتر في الشاشة */
+  .language-card,.language-option{min-height:0 !important;padding:14px 10px !important}
+  .language-card .card-icon,.language-option .card-icon,
+  .language-icon,.language-letter{width:46px !important;height:46px !important;font-size:20px !important}
+  /* تنظيم العمل: كروت بلا فراغ سفلي ضخم */
+  .work-type-card{min-height:0 !important;padding:16px !important}
+  /* الغلاف: الطرق التلاتة تبان في شاشة واحدة */
+  .cover-method{min-height:0 !important;padding:16px !important}
+  .cover-method .method-icon{width:48px !important;height:48px !important;font-size:22px !important}
+  .cover-screen .page-header{padding:16px !important;margin-bottom:12px !important}
+  /* إنشاء السلسلة: وصف أقصر شوية */
+  .create-page textarea{min-height:110px !important}
+  /* الجمهور والتفاصيل: عناوين أضيق */
+  .country-page .page-content h1,.wizard-title-area h1{font-size:30px !important}
+}
+@media (max-width:640px){
+  .language-symbol{width:44px !important;height:44px !important;margin-bottom:8px !important;font-size:19px !important}
+  .languages-grid{gap:10px !important}
+  .cover-methods{margin-top:16px !important;gap:12px !important}
+  .cover-method{gap:8px !important}
+  .work-types,.work-type-grid{gap:12px !important}
+}
+.sfv-step.completed .sfv-step-num{background:#062830;font-size:15px}
+@media (max-width:640px){
+  .work-type-card{flex-direction:row !important;align-items:center !important;gap:14px;padding:14px 16px !important}
+  .work-type-icon{width:46px !important;height:46px !important;flex:0 0 46px}
+  .work-type-content{flex:1}
+  .cover-method{flex-direction:row !important;align-items:center !important;text-align:right}
+  .cover-method .method-content{flex:1}
+  .cover-method .method-arrow{display:none}
+}
+
+/* ============================================================
+   تدقيق الحجم: تصغير الصفحات الطويلة على الموبايل فقط
+   ============================================================ */
+@media (max-width:640px){
+  /* الرئيسية وصفحة القصص: مقدمة وأقسام وكروت أقصر */
+  .hero{padding:30px 0 24px !important}
+  .hero h1{font-size:36px !important;margin:16px 0 10px !important}
+  .hero p{line-height:1.75 !important}
+  .hero-actions{margin-top:20px !important;gap:10px !important}
+  .hero-actions .btn{padding:13px 20px !important}
+  body:has(.hero-actions) section{padding:26px 0 !important}
+  body:has(.hero-actions) .sec-head{margin-bottom:18px !important}
+  body:has(.hero-actions) .sec-head h2{font-size:26px !important}
+  body:has(.hero-actions) .sec-head p{line-height:1.7 !important}
+  body:has(.hero-actions) .grid{gap:12px !important}
+  body:has(.hero-actions) .card{padding:16px 12px !important;border-radius:16px !important}
+  body:has(.hero-actions) .card .icon{font-size:24px !important}
+  body:has(.hero-actions) .card h3{margin:9px 0 4px !important;font-size:16.5px !important}
+  body:has(.hero-actions) .card p{line-height:1.65 !important}
+  body:has(.hero-actions) .empty{padding:30px 18px !important}
+  body:has(.hero-actions) .empty .icon{font-size:32px !important}
+  body:has(.hero-actions) footer{padding:20px 0 26px !important;margin-top:14px !important}
+
+  /* اللغة: كروت أقصر بكتير، لغات أكتر في الشاشة */
+  .language-container .page-header{padding:16px 14px !important;margin-bottom:12px !important}
+  .language-container .page-header h1{font-size:27px !important;margin:0 0 6px !important}
+  .language-container .page-header p{line-height:1.65 !important}
+  .language-card{min-height:0 !important;padding:10px 8px !important;border-radius:14px !important}
+  .language-symbol{width:36px !important;height:36px !important;margin-bottom:5px !important;font-size:16px !important;border-radius:10px !important}
+  .language-name{font-size:15px !important;line-height:1.35 !important}
+  .language-native{font-size:12px !important;line-height:1.35 !important}
+  .languages-grid{gap:9px !important}
+  .language-tools{margin-bottom:10px !important}
+  .selected-language{padding:10px 14px !important;margin-bottom:10px !important}
+
+  /* التفاصيل وإنشاء السلسلة: نموذج أضغط، خانات ومسافات أقصر */
+  .details-card,.form-card{padding:16px 14px !important;margin-bottom:14px !important;border-radius:16px !important}
+  .form-group,.field{margin-bottom:14px !important}
+  .details-card textarea,.form-card textarea,.create-page textarea{min-height:84px !important}
+  .details-card input,.form-card input{min-height:0 !important}
+  .card-heading{margin-bottom:12px !important}
+  .age-options{gap:9px !important}
+  .age-option{padding:11px 10px !important;min-height:0 !important}
+  .create-page .page-header{padding:14px 4px 6px !important}
+  .create-page .page-header h1{font-size:27px !important}
+  .choice-grid{gap:10px !important}
+  .choice-card{padding:12px !important;min-height:0 !important}
+  .cover-area,.cover-placeholder{min-height:120px !important}
+  .preview-cover{max-height:150px !important}
+  .intro-section{padding:14px !important;margin-bottom:14px !important}
+
+  /* الجمهور والبداية: ضغط خفيف للمقدمة بس */
+  .country-page .hero-section{padding:14px 6px 8px !important}
+  .country-page .hero-description{line-height:1.65 !important}
+  .start-page .hero-section,.creation-section{padding-top:12px !important}
+}
+@media (max-width:640px){
+  .field{margin-top:14px !important}
+  .form-group>label,.field>label{margin-bottom:6px !important}
+  .input-wrapper input{height:50px !important}
+  .textarea-wrapper textarea{padding:13px !important;padding-bottom:32px !important}
+  .field-hint{margin-top:5px !important;line-height:1.55 !important}
+}
+@media (max-width:640px){
+  .details-card textarea,.form-card textarea,.create-page textarea{height:96px !important}
+}
