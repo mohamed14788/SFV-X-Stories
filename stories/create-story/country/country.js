@@ -2984,8 +2984,11 @@ function initializeLanguageState() {
  
     if (!interfaceLanguage) { 
  
+        /* Default Arabic, like every other 
+           create-story page; the user can switch 
+           from the language menu. */
         interfaceLanguage = 
-            detectBrowserLanguage(); 
+            "ar"; 
  
     } 
  
@@ -5498,7 +5501,7 @@ function continueToNextPage() {
  
  
     window.location.href = 
-        "../details/details.html"; 
+        "../series/series.html"; 
  
 } 
  
