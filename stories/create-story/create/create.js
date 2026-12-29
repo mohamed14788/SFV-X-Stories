@@ -11,7 +11,7 @@
 const CREATE_CONFIG = {
     CURRENT_STEP: "series-create",
 
-    SERIES_STEP: "../series.html",
+    SERIES_STEP: "../series/series.html",
 
     STORAGE_SERIES: "sfvx_series_state",
 

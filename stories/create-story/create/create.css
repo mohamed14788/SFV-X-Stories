@@ -1438,3 +1438,7 @@ input[type="text"] + .character-count {
 html[dir="ltr"] .back-button > span:first-child {
     transform: rotate(180deg);
 }
+/* Fix: hidden overlay must stay hidden (display:grid was overriding it) */
+.loading-overlay[hidden] {
+    display: none !important;
+}
