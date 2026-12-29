@@ -37,8 +37,11 @@ body.focus footer{display:none}
 #focusRestore{position:fixed;bottom:22px;inset-inline-start:16px;z-index:10;display:none;background:rgba(15,34,51,.92);border:1px solid #00f5ff;color:#dff9ff;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 body.focus #focusRestore{display:block}
 @media(min-width:800px){.page{padding:44px 56px}}
-</style></head><body>
+</style><link rel="stylesheet" href="../shared.css">
+</head><body>
 <header><span class="logo">SFV</span><input id="title" placeholder="اسم القصة"><span id="saveState">جاهز</span><button onclick="toggleChapters()">الفصول</button><button onclick="preview()">معاينة</button><button class="publish" onclick="publish()">نشر</button></header>
+
+<nav class="sfv-steps" style="--sfv-progress:1.000" aria-label="خطوات إنشاء القصة"><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>البداية</span></div><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>اللغة</span></div><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>الجمهور</span></div><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>التنظيم</span></div><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>التفاصيل</span></div><div class="sfv-step completed"><span class="sfv-step-num">✓</span><span>الغلاف</span></div><div class="sfv-step active"><span class="sfv-step-num">07</span><span>الكتابة</span></div></nav>
 <main><div class="page"><input id="chapterTitle" placeholder="عنوان الفصل"><div id="editor" contenteditable="true"></div></div></main>
 <div id="chapters"><div class="drawer"><h3>فصول القصة</h3><div id="chapterList"></div><button class="ch" onclick="newChapter()">+ فصل جديد</button><button class="ch" onclick="toggleChapters()">إغلاق</button></div></div>
 <div id="toast"></div>
