@@ -1696,22 +1696,24 @@ a {
 
     .step-indicator {
 
-        gap: 5px;
+        gap: 3px;
     }
 
 
     .step {
 
-        width: 25px;
-        height: 25px;
+        width: 20px;
+        height: 20px;
 
-        font-size: 10px;
+        font-size: 9px;
+        flex-shrink: 0;
     }
 
 
     .step-line {
 
-        width: 15px;
+        width: 8px;
+        flex-shrink: 0;
     }
 
 

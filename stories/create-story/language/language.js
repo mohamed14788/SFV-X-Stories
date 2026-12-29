@@ -106,7 +106,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "اختر لغة قصتك", 
         description: 
             "اختر اللغة الأساسية التي ستُكتب بها قصتك. يمكنك لاحقًا تحديد البلدان التي تريد استهدافها.", 
-        step: "الخطوة 2 من 4", 
+        step: "الخطوة 2 من 7", 
         back: "رجوع", 
         search: "ابحث عن لغة...", 
         searchLabel: "البحث عن لغة", 
@@ -127,7 +127,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Choose Your Story Language", 
         description: 
             "Choose the primary language your story will be written in. You can select the countries you want to target later.", 
-        step: "Step 2 of 4", 
+        step: "Step 2 of 7", 
         back: "Back", 
         search: "Search for a language...", 
         searchLabel: "Search for a language", 
@@ -148,7 +148,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Wähle die Sprache deiner Geschichte", 
         description: 
             "Wähle die Hauptsprache, in der deine Geschichte geschrieben wird. Die Zielländer kannst du später auswählen.", 
-        step: "Schritt 2 von 4", 
+        step: "Schritt 2 von 7", 
         back: "Zurück", 
         search: "Sprache suchen...", 
         searchLabel: "Sprache suchen", 
@@ -169,7 +169,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Choisissez la langue de votre histoire", 
         description: 
             "Choisissez la langue principale dans laquelle votre histoire sera écrite. Vous pourrez ensuite sélectionner les pays ciblés.", 
-        step: "Étape 2 sur 4", 
+        step: "Étape 2 sur 7", 
         back: "Retour", 
         search: "Rechercher une langue...", 
         searchLabel: "Rechercher une langue", 
@@ -190,7 +190,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Elige el idioma de tu historia", 
         description: 
             "Elige el idioma principal en el que se escribirá tu historia. Más adelante podrás seleccionar los países a los que quieres dirigirte.", 
-        step: "Paso 2 de 4", 
+        step: "Paso 2 de 7", 
         back: "Volver", 
         search: "Buscar un idioma...", 
         searchLabel: "Buscar un idioma", 
@@ -211,7 +211,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Scegli la lingua della tua storia", 
         description: 
             "Scegli la lingua principale in cui verrà scritta la tua storia. Potrai selezionare i paesi di destinazione in seguito.", 
-        step: "Passaggio 2 di 4", 
+        step: "Passaggio 2 di 7", 
         back: "Indietro", 
         search: "Cerca una lingua...", 
         searchLabel: "Cerca una lingua", 
@@ -232,7 +232,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Escolha o idioma da sua história", 
         description: 
             "Escolha o idioma principal em que sua história será escrita. Você poderá selecionar os países que deseja alcançar mais tarde.", 
-        step: "Etapa 2 de 4", 
+        step: "Etapa 2 de 7", 
         back: "Voltar", 
         search: "Pesquisar um idioma...", 
         searchLabel: "Pesquisar um idioma", 
@@ -253,7 +253,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Hikayenizin dilini seçin", 
         description: 
             "Hikayenizin yazılacağı ana dili seçin. Hedeflemek istediğiniz ülkeleri daha sonra seçebilirsiniz.", 
-        step: "Adım 2 / 4", 
+        step: "Adım 2 / 7", 
         back: "Geri", 
         search: "Dil ara...", 
         searchLabel: "Dil ara", 
@@ -274,7 +274,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "Выберите язык вашей истории", 
         description: 
             "Выберите основной язык, на котором будет написана ваша история. Позже вы сможете выбрать целевые страны.", 
-        step: "Шаг 2 из 4", 
+        step: "Шаг 2 из 7", 
         back: "Назад", 
         search: "Поиск языка...", 
         searchLabel: "Поиск языка", 
@@ -316,7 +316,7 @@ const INTERFACE_TRANSLATIONS = {
         title: "ストーリーの言語を選択", 
         description: 
             "ストーリーを書くための基本言語を選択してください。後から対象とする国を選択できます。", 
-        step: "ステップ 2 / 4", 
+        step: "ステップ 2 / 7", 
         back: "戻る", 
         search: "言語を検索...", 
         searchLabel: "言語を検索", 
